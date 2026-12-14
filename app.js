@@ -234,7 +234,7 @@
 
   function formatMoney(amount) {
     const locale = window.ShrihmpI18n.language === "zh-TW" ? "zh-TW" : "en-US";
-    return `NT$${amount.toLocaleString(locale)}`;
+    return `NT$${new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(amount)}`;
   }
 
   function updateCartBadges() {
@@ -484,6 +484,7 @@
     const paymentMethodKeys = {
       cod: "Cash on Delivery",
       "bank-transfer": "Bank Transfer / ATM",
+      "credit-card-demo": "Credit Card (Demo)",
       "line-pay": "LINE Pay (Demo)"
     };
     addDetail("Delivery Time", t(deliverySlotKeys[customer.deliverySlot] || customer.deliverySlot));
@@ -558,6 +559,29 @@
     const error = document.getElementById("checkout-error");
     const sampleButton = document.getElementById("load-sample-order");
     const clearButton = document.getElementById("clear-cart");
+    const paymentMethod = document.getElementById("payment-method");
+    const cardControls = document.getElementById("demo-card-controls");
+    const addCardButton = document.getElementById("add-demo-card");
+    const cardStatus = document.getElementById("demo-card-status");
+    let demoCardAdded = false;
+    const updateCardControls = () => {
+      const cardPaymentSelected = paymentMethod.value === "credit-card-demo";
+      cardControls.hidden = !cardPaymentSelected;
+      addCardButton.textContent = t(demoCardAdded ? "Demo Card Added" : "Add Card (Demo)");
+      addCardButton.disabled = demoCardAdded;
+      const statusKey = demoCardAdded
+        ? "Demo card added. No payment details were stored."
+        : "No demo card has been added.";
+      cardStatus.dataset.i18nKey = statusKey;
+      cardStatus.textContent = t(statusKey);
+    };
+    paymentMethod.addEventListener("change", updateCardControls);
+    addCardButton.addEventListener("click", () => {
+      demoCardAdded = true;
+      updateCardControls();
+    });
+    window.addEventListener("shrihmp:languagechange", updateCardControls);
+    updateCardControls();
     if (sampleButton) {
       sampleButton.addEventListener("click", () => {
         const sample = [
@@ -566,9 +590,12 @@
           { id: "tiger-prawn", quantity: 1 }
         ];
         if (writeCart(sample)) {
+          document.getElementById("customer-name").value = t("Demo Customer");
+          document.getElementById("customer-phone").value = "0000-000-000";
+          document.getElementById("customer-address").value = t("123 Demo Street, Douliu City, Yunlin County");
           updateCartBadges();
           renderCheckout();
-          showMessage("Sample order loaded. Add your delivery details to continue.");
+          showMessage("Sample order and demo delivery details loaded.");
         }
       });
     }
@@ -593,6 +620,12 @@
         deliverySlot: document.getElementById("delivery-slot").value,
         paymentMethod: document.getElementById("payment-method").value
       };
+      if (customer.paymentMethod === "credit-card-demo" && !demoCardAdded) {
+        error.dataset.i18nKey = "Please add a demo card before checkout.";
+        error.textContent = t("Please add a demo card before checkout.");
+        error.hidden = false;
+        return;
+      }
       if (!customer.name || !customer.phone || !customer.address) {
         error.dataset.i18nKey = "Please enter your name, phone number, and delivery address.";
         error.textContent = t("Please enter your name, phone number, and delivery address.");

@@ -29,6 +29,7 @@
   <div class="demo-banner"><strong data-i18n="Demo Mode">Demo Mode</strong><span data-i18n="This is just a demo — educational prototype only. No real orders or payments are processed.">This is just a demo — educational prototype only. No real orders or payments are processed.</span></div>
   <main class="page-section">
     <div class="container">
+      <a class="button button-secondary checkout-back" href="catalog.html" data-i18n="← Back to shopping">← Back to shopping</a>
       <p class="eyebrow" data-i18n="Shopping Cart → Checkout → Confirmation">Shopping Cart → Checkout → Confirmation</p>
       <h1 class="page-title" data-i18n="Shrihmp Checkout">Shrihmp Checkout</h1>
       <p class="page-intro" data-i18n="Review your order and enter delivery details to preview the demo receipt. Please do not enter sensitive personal or real payment information.">Review your order and enter delivery details to preview the demo receipt. Please do not enter sensitive personal or real payment information.</p>
@@ -72,8 +73,14 @@
                   <select id="payment-method" name="payment-method">
                     <option value="cod" data-i18n="Cash on Delivery">Cash on Delivery</option>
                     <option value="bank-transfer" data-i18n="Bank Transfer / ATM">Bank Transfer / ATM</option>
+                    <option value="credit-card-demo" data-i18n="Credit Card (Demo)">Credit Card (Demo)</option>
                     <option value="line-pay" data-i18n="LINE Pay (Demo)">LINE Pay (Demo)</option>
                   </select>
+                </div>
+                <div class="form-group full-width" id="demo-card-controls" hidden>
+                  <button class="button button-secondary" type="button" id="add-demo-card" data-i18n="Add Card (Demo)">Add Card (Demo)</button>
+                  <p class="payment-demo-note" data-i18n="Demo only. No real card details are requested or stored.">Demo only. No real card details are requested or stored.</p>
+                  <p class="payment-card-status" id="demo-card-status" role="status" aria-live="polite" data-i18n="No demo card has been added.">No demo card has been added.</p>
                 </div>
                 <div class="form-group full-width">
                   <label for="customer-note" data-i18n="Notes (Optional)">Notes (Optional)</label>
@@ -114,7 +121,7 @@
       </aside>
     </div>
   </main>
-  <footer class="site-footer">© <span data-year>2026</span> <span data-i18n="Shrihmp Seafood. Fresh Taiwan Shrimp &amp; Coastal Selections.">Shrihmp Seafood. Fresh Taiwan Shrimp &amp; Coastal Selections.</span></footer>
+  <footer class="site-footer">© <span data-year>2026</span> <span data-i18n="Shrihmp Seafood. Fresh Taiwan Shrimp &amp; Coastal Selections.">Shrihmp Seafood. Fresh Taiwan Shrimp &amp; Coastal Selections.</span><br><span class="school-project-notice" data-i18n="This is just a school project, not a real shop.">This is just a school project, not a real shop.</span></footer>
   <div class="toast" id="site-toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

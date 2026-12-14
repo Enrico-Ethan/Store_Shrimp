@@ -770,9 +770,29 @@ summary:focus-visible {
   gap: 24px;
 }
 
+.checkout-back {
+  margin-bottom: 20px;
+}
+
+.payment-demo-note,
+.payment-card-status {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.payment-card-status {
+  color: var(--brand-teal);
+  font-weight: 700;
+}
+
 .checkout-main {
   display: grid;
   gap: 20px;
+}
+
+.checkout-layout > aside {
+  position: sticky;
+  top: 92px;
 }
 
 .panel,
@@ -883,8 +903,6 @@ summary:focus-visible {
 }
 
 .summary-card {
-  position: sticky;
-  top: 92px;
   border-top: 4px solid var(--accent-coral);
 }
 
@@ -973,9 +991,16 @@ summary:focus-visible {
 
 .confirmation-items p {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 18px;
   margin-bottom: 8px;
+}
+
+.confirmation-items p span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
 }
 
 .confirmation-items p:last-child {
@@ -1117,6 +1142,12 @@ summary:focus-visible {
   font-size: 0.86rem;
 }
 
+.school-project-notice {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 700;
+}
+
 .toast {
   position: fixed;
   z-index: 50;
@@ -1158,7 +1189,7 @@ summary:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .summary-card {
+  .checkout-layout > aside {
     position: static;
   }
 }
@@ -1322,6 +1353,19 @@ summary:focus-visible {
   .checkout-item img {
     width: 62px;
     height: 62px;
+  }
+
+  .confirmation-card {
+    padding: 22px 18px;
+  }
+
+  .confirmation-items p {
+    display: grid;
+    gap: 2px;
+  }
+
+  .confirmation-items p span {
+    text-align: left;
   }
 
   .cart-quantity {
