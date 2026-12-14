@@ -1,6 +1,7 @@
 # Shrihmp — Online Shrimp Store
 
 > **⚠️ DISCLAIMER**
+> 
 > **THIS IS JUST A SAMPLE STORE FOR PROJECTS AND ASSIGNMENTS.**
 > **THERE IS NO REAL MONEY INVOLVED.**
 
