@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shrihmp Seafood | Demo Checkout 結帳示範</title>
+  <style>
+    :root {
+      --bg-page: #F7FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #EFF6F6;
+      --brand-dark: #0F3D46;
+      --brand-teal: #1F7A7A;
+      --accent-coral: #E85A3C;
+      --accent-hover: #D1482B;
+      --accent-soft: #FFF1EE;
+      --text-body: #334155;
+      --border-subtle: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.55;
+    }
+
+    /* Top Demo Banner */
+    .demo-top-banner {
+      background-color: var(--brand-dark);
+      color: var(--bg-surface);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .demo-top-banner span {
+      background-color: var(--accent-coral);
+      color: var(--bg-surface);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      margin-right: 8px;
+    }
+
+    .checkout-wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 4% 64px;
+    }
+
+    .breadcrumb {
+      text-align: center;
+      color: var(--text-body);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb strong {
+      color: var(--brand-dark);
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      color: var(--brand-dark);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .page-header p {
+      color: var(--text-body);
+      font-size: 0.98rem;
+      max-width: 620px;
+      margin: 0 auto 14px;
+    }
+
+    .demo-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-demo-fill {
+      background-color: var(--accent-soft);
+      color: var(--accent-coral);
+      border: 1px solid rgba(232, 90, 60, 0.25);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-demo-fill:hover {
+      background-color: var(--accent-soft);
+    }
+
+    /* Two-Column Layout */
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      color: var(--brand-dark);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      margin-bottom: 18px;
+    }
+
+    .category-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--brand-teal);
+      margin: 20px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .category-label:first-of-type {
+      margin-top: 0;
+    }
+
+    /* Product Row */
+    .order-item {
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      gap: 15px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.15s ease;
+    }
+
+    .order-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .order-item.selected {
+      background-color: var(--bg-page);
+      border-radius: 10px;
+      padding: 14px 10px;
+      margin: 0 -10px;
+    }
+
+    .item-thumb {
+      width: 76px;
+      height: 62px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-page);
+      display: block;
+    }
+
+    .item-info h3 {
+      font-size: 1rem;
+      color: var(--brand-dark);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .item-meta {
+      font-size: 0.84rem;
+      color: var(--text-body);
+    }
+
+    .item-price-tag {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-coral);
+      margin-top: 3px;
+    }
+
+    /* Quantity Stepper */
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      background-color: var(--accent-soft);
+      color: var(--accent-coral);
+      border: none;
+      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .qty-btn:hover {
+      background-color: var(--accent-soft);
+    }
+
+    .qty-input {
+      width: 38px;
+      height: 30px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      background-color: var(--bg-surface);
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    .qty-input::-webkit-outer-spin-button,
+    .qty-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    /* Delivery Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--brand-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-body);
+      background-color: var(--bg-surface);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--brand-teal);
+    }
+
+    /* Right Column Sticky Wrapper */
+    .right-column {
+      position: sticky;
+      top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Order Summary Box */
+    .summary-card {
+      padding: 24px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--accent-coral);
+      border-radius: 15px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-list {
+      min-height: 56px;
+      margin: 14px 0 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+    }
+
+    .empty-cart-msg {
+      color: var(--text-body);
+      font-size: 0.9rem;
+      font-style: italic;
+      padding: 8px 0;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-body);
+      margin-bottom: 10px;
+    }
+
+    .summary-line span:last-child {
+      font-weight: 700;
+      color: var(--brand-dark);
+      white-space: nowrap;
+    }
+
+    .line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 14px 0;
+      font-size: 0.95rem;
+      color: var(--text-body);
+    }
+
+    .line strong {
+      color: var(--text-body);
+    }
+
+    .total {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 16px;
+      margin-top: 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+
+    .total-price {
+      color: var(--accent-coral);
+      font-size: 1.35rem;
+    }
+
+    .checkout-btn {
+      background-color: var(--accent-coral);
+      color: var(--bg-surface);
+      border: none;
+      border-radius: 8px;
+      width: 100%;
+      padding: 16px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background-color 0.2s ease;
+    }
+
+    .checkout-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .error-banner {
+      display: none;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-hover);
+      color: var(--brand-dark);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-top: 12px;
+    }
+
+    .perks-note {
+      font-size: 0.8rem;
+      color: var(--text-body);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    /* Animated Free Shipping Progress Box (Under Order Summary) */
+    .shipping-box {
+      padding: 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .shipping-box strong {
+      color: var(--brand-dark);
+      font-size: 0.95rem;
+      display: block;
+    }
+
+    .track {
+      height: 10px;
+      background-color: var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent-coral);
+      transition: width 0.3s ease;
+    }
+
+    .shipping-box small {
+      color: var(--text-body);
+      font-size: 0.82rem;
+      display: block;
+      line-height: 1.45;
+    }
+
+    /* Demo Proposal Notice */
+    .notice {
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-size: 0.84rem;
+      color: var(--text-body);
+      line-height: 1.75;
+      margin-top: 28px;
+    }
+
+    .notice strong {
+      color: var(--brand-dark);
+    }
+
+    /* Demo Confirmation Receipt */
+    .receipt-box {
+      display: none;
+      max-width: 640px;
+      margin: 0 auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-top: 5px solid var(--accent-coral);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .receipt-check {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--accent-soft);
+      color: var(--accent-coral);
+      font-size: 1.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .demo-pill {
+      display: inline-block;
+      background-color: var(--accent-soft);
+      color: var(--accent-coral);
+      border: 1px solid rgba(232, 90, 60, 0.25);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    .receipt-box h2 {
+      color: var(--brand-dark);
+      font-size: 1.65rem;
+      margin-bottom: 8px;
+    }
+
+    .receipt-details {
+      text-align: left;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      font-size: 0.92rem;
+      color: var(--text-body);
+    }
+
+    .receipt-details p {
+      margin-bottom: 8px;
+    }
+
+    .receipt-details strong {
+      color: var(--brand-dark);
+    }
+
+    .btn-reset {
+      background-color: var(--accent-coral);
+      color: var(--bg-surface);
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background-color: var(--accent-hover);
+    }
+
+    @media (max-width: 880px) {
+      .checkout-layout {
+        grid-template-columns: 1fr;
+      }
+      .right-column {
+        position: static;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .order-item {
+        grid-template-columns: 62px 1fr;
+      }
+      .qty-control {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+  
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+    @media (max-width: 768px) { html, body { max-width: 100%; overflow-x: hidden; } }
+  </style>
+</head>
+<body>
+
+  <!-- Top Demo Notice Banner -->
+  <div class="demo-top-banner">
+    <span>Demo Mode</span> This is just a demo — educational prototype only. No real orders or payments are processed.
+  </div>
+
+  <div class="checkout-wrapper">
+    <p class="breadcrumb">Shopping Cart → <strong>Checkout 結帳</strong> → Confirmation</p>
+
+    <header class="page-header">
+      <h1>Shrihmp Checkout 結帳示範</h1>
+      <p>
+        One step closer to a delicious seafood feast! Review and select your favourite shrimp products below.
+      </p>
+      <div class="demo-actions">
+        <button type="button" class="btn-demo-fill" onclick="loadSampleOrder()">✨ Load Sample Demo Order</button>
+        <button type="button" class="btn-demo-fill" onclick="clearAll()">Clear All</button>
+      </div>
+    </header>
+
+    <!-- Main Checkout Layout -->
+    <div id="checkoutMain" class="checkout-layout">
+      <div>
+        <!-- Step 1: Product Selection -->
+        <section class="card" aria-labelledby="items-heading">
+          <h2 id="items-heading" class="section-title">1. Select Your Items 選擇商品</h2>
+          <p class="section-subtitle">Adjust quantities using + or −. Demo prices are shown for educational display.</p>
+
+          <div class="category-label">Curated Seafood Combos 海鮮組合</div>
+
+          <div class="order-item" data-name="Happy Feast Combo (歡樂海鮮組合 | 600 g)" data-price="400">
+            <img class="item-thumb" src="https://image.makewebeasy.net/makeweb/0/vq7Oemz1i/DefaultData/Shrimp_Varieties_web.jpg?v=202405291424" alt="Happy Feast Combo" />
+            <div class="item-info">
+              <h3>Happy Feast Combo</h3>
+              <div class="item-meta">歡樂海鮮組合 | 600 g</div>
+              <div class="item-price-tag">NT$400</div>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeQty(this, -1)">−</button>
+              <input type="number" class="qty-input" value="0" min="0" max="99" onchange="updateOrder()" />
+              <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+            </div>
+          </div>
+
+          <div class="order-item" data-name="Happy Mini Combo (輕享海鮮組合 | 300 g)" data-price="220">
+            <img class="item-thumb" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQ06gs5E8yPO7HJZxtvqsO17OP1bdSnAGnhqBN4zbXtxuMFdo2kg&s=10&ec=122227092" alt="Happy Mini Combo" />
+            <div class="item-info">
+              <h3>Happy Mini Combo</h3>
+              <div class="item-meta">輕享海鮮組合 | 300 g</div>
+              <div class="item-price-tag">NT$220</div>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeQty(this, -1)">−</button>
+              <input type="number" class="qty-input" value="0" min="0" max="99" onchange="updateOrder()" />
+              <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+            </div>
+          </div>
+
+          <div class="category-label">Fresh-Frozen Shrimp &amp; Prawns 單品鮮蝦 (Sold by Kg)</div>
+
+          <div class="order-item" data-name="Blue Shrimp (1 Kg)" data-price="271">
+            <img class="item-thumb" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHRDP_vAHeyyOcwFo2gRYHMc4-B_ZmEgOMOrNbPRuBmIz358srS_V5gt8&s=10" alt="Blue Shrimp" />
+            <div class="item-info">
+              <h3>Blue Shrimp</h3>
+              <div class="item-meta">Type: Shrimp</div>
+              <div class="item-price-tag">271 nt$/Kg</div>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeQty(this, -1)">−</button>
+              <input type="number" class="qty-input" value="0" min="0" max="99" onchange="updateOrder()" />
+              <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+            </div>
+          </div>
+
+          <div class="order-item" data-name="Rock Shrimp (1 Kg)" data-price="271">
+            <img class="item-thumb" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkgb_JQlzGKVdP-Zn05gQPLWkPZzf-tZd-xAHeFJfjr0ypvojtRWrLYRg&s=10" alt="Rock Shrimp" />
+            <div class="item-info">
+              <h3>Rock Shrimp</h3>
+              <div class="item-meta">Type: Shrimp</div>
+              <div class="item-price-tag">271 nt$/Kg</div>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeQty(this, -1)">−</button>
+              <input type="number" class="qty-input" value="0" min="0" max="99" onchange="updateOrder()" />
+              <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+            </div>
+          </div>
+
+          <div class="order-item" data-name="Whiteleg Shrimp (1 Kg)" data-price="271">
+            <img class="item-thumb" src="https://www.skretting.com/siteassets/skretting-skt-05861_15283262.jpg?v=4a7b08&width=1050" alt="Whiteleg Shrimp" />
+            <div class="item-info">
+              <h3>Whiteleg Shrimp</h3>
+              <div class="item-meta">Type: Shrimp</div>
+              <div class="item-price-tag">271 nt$/Kg</div>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeQty(this, -1)">−</button>
+              <input type="number" class="qty-input" value="0" min="0" max="99" onchange="updateOrder()" />
+              <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+            </div>
+          </div>
+
+          <div class="order-item" data-name="Tiger Prawn (1 Kg)" data-price="271">
+            <img class="item-thumb" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTibxVc22BiNCDrV8Hq81uSIgKM2yP4B2I7upLfrYB65A&s=10" alt="Tiger Prawn" />
+            <div class="item-info">
+              <h3>Tiger Prawn</h3>
+              <div class="item-meta">Type: Prawn</div>
+              <div class="item-price-tag">271 nt$/Kg</div>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeQty(this, -1)">−</button>
+              <input type="number" class="qty-input" value="0" min="0" max="99" onchange="updateOrder()" />
+              <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+            </div>
+          </div>
+
+          <div class="order-item" data-name="Giant River Prawn (1 Kg)" data-price="271">
+            <img class="item-thumb" src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Macrobrachium_rosenbergii.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" alt="Giant River Prawn" />
+            <div class="item-info">
+              <h3>Giant River Prawn</h3>
+              <div class="item-meta">Type: Prawn</div>
+              <div class="item-price-tag">271 nt$/Kg</div>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeQty(this, -1)">−</button>
+              <input type="number" class="qty-input" value="0" min="0" max="99" onchange="updateOrder()" />
+              <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+            </div>
+          </div>
+
+          <div class="order-item" data-name="Banana Prawn (1 Kg)" data-price="271">
+            <img class="item-thumb" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnyhCVehLEs9OgPY329u6zLKJSGVidJRlYnnBkGn0o1w&s=10" alt="Banana Prawn" />
+            <div class="item-info">
+              <h3>Banana Prawn</h3>
+              <div class="item-meta">Type: Prawn</div>
+              <div class="item-price-tag">271 nt$/Kg</div>
+            </div>
+            <div class="qty-control">
+              <button type="button" class="qty-btn" onclick="changeQty(this, -1)">−</button>
+              <input type="number" class="qty-input" value="0" min="0" max="99" onchange="updateOrder()" />
+              <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 2: Delivery Details -->
+        <section class="card" aria-labelledby="delivery-heading">
+          <h2 id="delivery-heading" class="section-title">2. Delivery &amp; Payment Details 收件資訊</h2>
+          <p class="section-subtitle">Demo form fields — please do not enter sensitive personal or real payment info.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="custName">Recipient Name 收件人姓名 *</label>
+              <input type="text" id="custName" placeholder="e.g. Demo Customer" />
+            </div>
+            <div class="form-group">
+              <label for="custPhone">Mobile Phone 聯絡電話 *</label>
+              <input type="tel" id="custPhone" placeholder="e.g. 0912-345-678" />
+            </div>
+            <div class="form-group full-width">
+              <label for="custAddress">Delivery Address 收件地址 *</label>
+              <input type="text" id="custAddress" placeholder="e.g. No. 123, University Rd., Douliu City, Yunlin County" />
+            </div>
+            <div class="form-group">
+              <label for="deliverySlot">Delivery Time 配送時段</label>
+              <select id="deliverySlot">
+                <option value="Anytime (09:00 - 18:00)">Anytime 不限時段 (09:00 – 18:00)</option>
+                <option value="Morning (09:00 - 13:00)">Morning 上午 (09:00 – 13:00)</option>
+                <option value="Afternoon (14:00 - 18:00)">Afternoon 下午 (14:00 – 18:00)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="paymentMethod">Payment Method 付款方式 (Demo)</label>
+              <select id="paymentMethod">
+                <option value="Cash on Delivery (貨到付款)">Cash on Delivery 貨到付款</option>
+                <option value="Bank Transfer / ATM (銀行轉帳)">Bank Transfer / ATM 銀行轉帳</option>
+                <option value="LINE Pay (Demo)">LINE Pay (Demo)</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="orderNotes">Notes 備註 (Optional)</label>
+              <textarea id="orderNotes" rows="2" placeholder="Optional delivery notes..."></textarea>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Sticky Order Summary + Free Shipping Bar Below -->
+      <div class="right-column">
+        <aside class="summary-card" aria-label="Order Summary">
+          <h2 class="section-title">Order Summary 訂單摘要</h2>
+
+          <div id="summaryList" class="summary-list">
+            <div class="empty-cart-msg">No items selected yet. Choose quantities on the left or click "Load Sample Demo Order".</div>
+          </div>
+
+          <div class="line">
+            <span>Subtotal 小計</span>
+            <strong id="subtotalText">NT$0</strong>
+          </div>
+
+          <div class="line">
+            <span>Shipping 運費</span>
+            <span id="shippingText">—</span>
+          </div>
+
+          <div class="line total">
+            <span>Estimated Total 總計</span>
+            <span id="totalText" class="total-price">NT$0</span>
+          </div>
+
+          <button type="button" class="checkout-btn" onclick="submitOrder()">
+            Proceed to Demo Checkout 示範結帳
+          </button>
+
+          <div id="errorBanner" class="error-banner" aria-live="polite"></div>
+
+          <p class="perks-note">
+            ❄ Frozen Delivery &nbsp; | &nbsp; 📦 Careful Packaging<br>
+            <em>*This is just a demo — no real charge will occur.</em>
+          </p>
+        </aside>
+
+        <!-- Animated Free Shipping Bar (Moved Under Order Summary Box) -->
+        <div class="shipping-box">
+          <strong id="shipping-message">You're NT$3,000 away from free shipping!</strong>
+          <div class="track">
+            <div class="progress" id="progress"></div>
+          </div>
+          <small>Proposed free shipping on orders of NT$3,000 or more (NT$160 cold-chain delivery otherwise).</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo Order Confirmation Receipt -->
+    <div id="receiptBox" class="receipt-box">
+      <div class="receipt-check">✓</div>
+      <div><span class="demo-pill">DEMO RECEIPT — THIS IS JUST A DEMO</span></div>
+      <h2>Demo Checkout Successful! 示範結帳完成</h2>
+      <p style="color: var(--text-body);">
+        No real order or payment has been processed. Below is your simulated order summary:
+      </p>
+      <div id="receiptDetails" class="receipt-details"></div>
+      <button type="button" class="btn-reset" onclick="resetOrder()">Return to Checkout 返回示範頁面</button>
+    </div>
+
+    <!-- Proposal & Demo Disclaimer -->
+    <div class="notice">
+      <strong>我們的提案 / Our Proposal — This Is Just a Demo</strong><br>
+      This checkout page is for educational demonstration only. No actual payments, deliveries, or orders are processed.<br>
+      示範價格（非真實售價）/ Demo prices (not real selling prices).<br>
+      Taiwan shrimp: Market price / 時價. Product availability and shipping policies are subject to confirmation.
+    </div>
+  </div>
+
+  <script>
+    const FREE_SHIPPING_GOAL = 3000;
+    const SHIPPING_FEE = 160;
+
+    function money(n) {
+      return "NT$" + n.toLocaleString();
+    }
+
+    function changeQty(btn, delta) {
+      const input = btn.parentElement.querySelector(".qty-input");
+      let val = parseInt(input.value, 10) || 0;
+      val = Math.max(0, Math.min(99, val + delta));
+      input.value = val;
+      updateOrder();
+    }
+
+    function updateOrder() {
+      const items = document.querySelectorAll(".order-item");
+      const summaryList = document.getElementById("summaryList");
+      let subtotal = 0;
+      let html = "";
+
+      items.forEach(item => {
+        const input = item.querySelector(".qty-input");
+        const qty = Math.max(0, parseInt(input.value, 10) || 0);
+        input.value = qty;
+
+        const name = item.dataset.name;
+        const price = parseInt(item.dataset.price, 10);
+
+        if (qty > 0) {
+          item.classList.add("selected");
+          const lineTotal = qty * price;
+          subtotal += lineTotal;
+          html += `
+            <div class="summary-line">
+              <span>${name} &times; <strong>${qty}</strong></span>
+              <span>${money(lineTotal)}</span>
+            </div>
+          `;
+        } else {
+          item.classList.remove("selected");
+        }
+      });
+
+      if (subtotal === 0) {
+        summaryList.innerHTML = '<div class="empty-cart-msg">No items selected yet. Choose quantities on the left or click "Load Sample Demo Order".</div>';
+      } else {
+        summaryList.innerHTML = html;
+      }
+
+      const shipping = subtotal === 0 ? 0 : (subtotal >= FREE_SHIPPING_GOAL ? 0 : SHIPPING_FEE);
+      const total = subtotal + shipping;
+
+      document.getElementById("subtotalText").textContent = money(subtotal);
+      document.getElementById("shippingText").textContent =
+        subtotal === 0 ? "—" : (shipping === 0 ? "Free 免運" : money(shipping));
+      document.getElementById("totalText").textContent = money(total);
+
+      // Update Moving Progress Bar
+      const msgEl = document.getElementById("shipping-message");
+      const progressEl = document.getElementById("progress");
+
+      if (subtotal >= FREE_SHIPPING_GOAL) {
+        msgEl.textContent = "🎉 You've unlocked free shipping! 已達免運門檻！";
+      } else {
+        msgEl.textContent = "You're " + money(FREE_SHIPPING_GOAL - subtotal) + " away from free shipping!";
+      }
+
+      progressEl.style.width = Math.min((subtotal / FREE_SHIPPING_GOAL) * 100, 100) + "%";
+    }
+
+    function loadSampleOrder() {
+      const inputs = document.querySelectorAll(".qty-input");
+      inputs.forEach(input => input.value = 0);
+      if (inputs[0]) inputs[0].value = 1; // Happy Feast Combo
+      if (inputs[1]) inputs[1].value = 1; // Happy Mini Combo
+      if (inputs[5]) inputs[5].value = 1; // Tiger Prawn
+
+      if (!document.getElementById("custName").value.trim()) {
+        document.getElementById("custName").value = "Demo Customer 示範顧客";
+      }
+      if (!document.getElementById("custPhone").value.trim()) {
+        document.getElementById("custPhone").value = "0912-345-678";
+      }
+      if (!document.getElementById("custAddress").value.trim()) {
+        document.getElementById("custAddress").value = "No. 123, University Rd., Douliu City, Yunlin County (Demo Address)";
+      }
+
+      document.getElementById("errorBanner").style.display = "none";
+      updateOrder();
+    }
+
+    function clearAll() {
+      document.querySelectorAll(".qty-input").forEach(input => input.value = 0);
+      document.getElementById("errorBanner").style.display = "none";
+      updateOrder();
+    }
+
+    function submitOrder() {
+      const errorBanner = document.getElementById("errorBanner");
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const slot = document.getElementById("deliverySlot").value;
+      const payment = document.getElementById("paymentMethod").value;
+      const notes = document.getElementById("orderNotes").value.trim();
+
+      const selectedLines = [];
+      let subtotal = 0;
+
+      document.querySelectorAll(".order-item").forEach(item => {
+        const qty = parseInt(item.querySelector(".qty-input").value, 10) || 0;
+        if (qty > 0) {
+          const price = parseInt(item.dataset.price, 10);
+          const lineTotal = qty * price;
+          subtotal += lineTotal;
+          selectedLines.push(`${item.dataset.name} × ${qty} — ${money(lineTotal)}`);
+        }
+      });
+
+      if (subtotal === 0) {
+        errorBanner.textContent = "Please add products to your cart first (or click 'Load Sample Demo Order').";
+        errorBanner.style.display = "block";
+        return;
+      }
+
+      if (!name || !phone || !address) {
+        errorBanner.textContent = "Please fill in Recipient Name, Mobile Phone, and Delivery Address to preview the demo receipt.";
+        errorBanner.style.display = "block";
+        return;
+      }
+
+      errorBanner.style.display = "none";
+
+      const shipping = subtotal >= FREE_SHIPPING_GOAL ? 0 : SHIPPING_FEE;
+      const total = subtotal + shipping;
+      const demoId = "DEMO-" + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById("receiptDetails").innerHTML = `
+        <p><strong>Reference ID:</strong> ${demoId} <em>(Simulated / 非真實訂單)</em></p>
+        <p><strong>Recipient:</strong> ${name} (${phone})</p>
+        <p><strong>Delivery Address:</strong> ${address}</p>
+        <p><strong>Time Window:</strong> ${slot}</p>
+        <p><strong>Payment Method:</strong> ${payment}</p>
+        ${notes ? `<p><strong>Notes:</strong> ${notes}</p>` : ""}
+        <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 12px 0;" />
+        <p><strong>Items Selected:</strong></p>
+        <ul style="margin: 6px 0 12px 18px;">
+          ${selectedLines.map(line => `<li>${line}</li>`).join("")}
+        </ul>
+        <p><strong>Shipping 運費:</strong> ${shipping === 0 ? "Free 免運" : money(shipping)}</p>
+        <p style="font-size: 1.05rem; color: var(--accent-coral); margin-top: 8px;">
+          <strong>Demo Total: ${money(total)} (This is just a demo)</strong>
+        </p>
+      `;
+
+      document.getElementById("checkoutMain").style.display = "none";
+      document.getElementById("receiptBox").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetOrder() {
+      document.getElementById("receiptBox").style.display = "none";
+      document.getElementById("checkoutMain").style.display = "grid";
+    }
+
+    updateOrder();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fresh, sweet, flash-frozen shrimp from Taiwan's coastal farms." data-i18n-content="meta.home">
+  <title data-i18n="title.home">Shrihmp Fresh | Harvested Taiwan Shrimp</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/shrihmp_logo.jpeg" alt="Shrihmp" data-i18n-alt="Shrihmp"></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu" data-i18n-aria-label="Open menu"><span></span><span></span><span></span></button>
+      <a class="cart-link" href="checkout.html" aria-label="Shopping cart" data-i18n-aria-label="Shopping cart"><svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span data-cart-count>Cart (0)</span></a>
+      <label class="language-control desktop-language-control"><span class="sr-only" data-i18n="Language">Language</span><select class="language-select" data-language-select aria-label="Language" data-i18n-aria-label="Language"><option value="en" data-i18n="English">English</option><option value="zh-TW" data-i18n="Traditional Chinese (Taiwan)">Traditional Chinese (Taiwan)</option></select></label>
+      <ul class="nav-list" id="primary-nav">
+        <li><a class="nav-link" href="index.html" aria-current="page" data-i18n="Home">Home</a></li>
+        <li><a class="nav-link" href="catalog.html" data-i18n="Catalog">Catalog</a></li>
+        <li><a class="nav-link" href="combos.html" data-i18n="Combos">Combos</a></li>
+        <li><a class="nav-link" href="shipping.html" data-i18n="Shipping Info">Shipping Info</a></li>
+        <li><a class="nav-link" href="about.html" data-i18n="About Us">About Us</a></li>
+        <li class="mobile-language-control"><label class="language-control"><span class="sr-only" data-i18n="Language">Language</span><select class="language-select" data-language-select aria-label="Language" data-i18n-aria-label="Language"><option value="en" data-i18n="English">English</option><option value="zh-TW" data-i18n="Traditional Chinese (Taiwan)">Traditional Chinese (Taiwan)</option></select></label></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="home-hero">
+      <div class="hero-photo"><img data-fallback src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" alt="" fetchpriority="high"></div>
+      <div class="container hero-layout">
+        <div>
+          <span class="hero-badge" data-i18n="Direct From Taiwan Coastal Farms">Direct From Taiwan Coastal Farms</span>
+          <h1 data-i18n="Fresh, Sweet, Flash-Frozen Shrimp Straight to Your Kitchen.">Fresh, Sweet, Flash-Frozen Shrimp Straight to Your Kitchen.</h1>
+          <p class="hero-copy" data-i18n="Harvested at peak maturity and locked in freshness within hours. Explore our clean, antibiotic-free shrimp selections and curated family packs designed for effortless home cooking.">Harvested at peak maturity and locked in freshness within hours. Explore our clean, antibiotic-free shrimp selections and curated family packs designed for effortless home cooking.</p>
+          <div class="hero-actions">
+            <a class="button" href="catalog.html" data-i18n="Buy Now ↗">Buy Now ↗</a>
+            <a class="button button-secondary" href="#standards" data-i18n="How We Harvest">How We Harvest</a>
+            <a class="button button-secondary" href="#history" data-i18n="Our Story">Our Story</a>
+          </div>
+        </div>
+        <aside class="hero-visual" aria-label="Quality Highlights" data-i18n-aria-label="Quality Highlights">
+          <h2 data-i18n="Why Home Cooks Choose Us">Why Home Cooks Choose Us</h2>
+          <ul class="quality-list">
+            <li><span class="check-icon" aria-hidden="true">✓</span><span><strong data-i18n="Rapid Harvest-to-Freeze:">Rapid Harvest-to-Freeze:</strong> <span data-i18n="Preserves firm texture and natural ocean sweetness.">Preserves firm texture and natural ocean sweetness.</span></span></li>
+            <li><span class="check-icon" aria-hidden="true">✓</span><span><strong data-i18n="Clean Aquaculture:">Clean Aquaculture:</strong> <span data-i18n="Raised in monitored coastal ponds with zero harmful additives.">Raised in monitored coastal ponds with zero harmful additives.</span></span></li>
+            <li><span class="check-icon" aria-hidden="true">✓</span><span><strong data-i18n="Cold-Chain Delivery:">Cold-Chain Delivery:</strong> <span data-i18n="Shipped frozen in insulated packaging straight to your door.">Shipped frozen in insulated packaging straight to your door.</span></span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page-section" id="standards">
+      <div class="container story-card">
+        <div>
+          <p class="eyebrow" data-i18n="Our Standards">Our Standards</p>
+          <h2 data-i18n="Rooted in Coastal Craft &amp; Cold-Chain Precision">Rooted in Coastal Craft &amp; Cold-Chain Precision</h2>
+          <p data-i18n="Great shrimp starts long before it reaches the pan. We partner directly with dedicated coastal aquaculture farms in Taiwan, prioritizing water quality, responsible density, and clean feed.">Great shrimp starts long before it reaches the pan. We partner directly with dedicated coastal aquaculture farms in Taiwan, prioritizing water quality, responsible density, and clean feed.</p>
+          <p data-i18n="Every batch is sorted, rinsed, and flash-frozen immediately after harvest so your kitchen receives seafood that tastes just-caught—without the guesswork of wet-market shopping.">Every batch is sorted, rinsed, and flash-frozen immediately after harvest so your kitchen receives seafood that tastes just-caught—without the guesswork of wet-market shopping.</p>
+        </div>
+        <div class="pillar-grid">
+          <article class="pillar"><h3 data-i18n="1. Monitored Ponds">1. Monitored Ponds</h3><p data-i18n="Strict water-quality checks ensure healthy growth and clean flavor.">Strict water-quality checks ensure healthy growth and clean flavor.</p></article>
+          <article class="pillar"><h3 data-i18n="2. Instant Flash-Freeze">2. Instant Flash-Freeze</h3><p data-i18n="Locks in cellular moisture so shrimp stay snappy, never mushy.">Locks in cellular moisture so shrimp stay snappy, never mushy.</p></article>
+          <article class="pillar"><h3 data-i18n="3. Ready-to-Store Packs">3. Ready-to-Store Packs</h3><p data-i18n="Portioned packaging fits neatly into standard home freezers.">Portioned packaging fits neatly into standard home freezers.</p></article>
+          <article class="pillar"><h3 data-i18n="4. Direct Logistics">4. Direct Logistics</h3><p data-i18n="Temperature-controlled delivery from cold storage to your doorstep.">Temperature-controlled delivery from cold storage to your doorstep.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="history">
+      <div class="container history-card">
+        <span class="eyebrow" data-i18n="History &amp; Backstory">History &amp; Backstory</span>
+        <h2 data-i18n="The Story Behind Shrihmp">The Story Behind Shrihmp</h2>
+        <div class="history-copy">
+          <h3 data-i18n="From a Small Coastal Farm to Your Kitchen">From a Small Coastal Farm to Your Kitchen</h3>
+          <p><strong data-i18n="Founded in 1998, Shrihmp began with a simple belief: great seafood should never have to travel far from its roots to deliver exceptional freshness.">Founded in 1998, Shrihmp began with a simple belief: great seafood should never have to travel far from its roots to deliver exceptional freshness.</strong><br>
+            <span data-i18n="Our story began in a small coastal village in Yunlin, Taiwan, where the Lin family had spent generations working alongside the sea. What started as a modest family-run shrimp farm gradually became a lifelong commitment to producing high-quality, responsibly raised seafood.">Our story began in a small coastal village in Yunlin, Taiwan, where the Lin family had spent generations working alongside the sea. What started as a modest family-run shrimp farm gradually became a lifelong commitment to producing high-quality, responsibly raised seafood.</span></p>
+          <p data-i18n="In the early days, the family supplied freshly harvested shrimp to nearby traditional markets and local seafood restaurants. Although customers loved the natural sweetness and firm texture of their shrimp, the family faced one recurring challenge: keeping the shrimp fresh during transportation.">In the early days, the family supplied freshly harvested shrimp to nearby traditional markets and local seafood restaurants. Although customers loved the natural sweetness and firm texture of their shrimp, the family faced one recurring challenge: keeping the shrimp fresh during transportation.</p>
+          <p data-i18n="At the time, traditional preservation and distribution methods often meant that seafood lost some of its original texture and flavor before reaching customers.">At the time, traditional preservation and distribution methods often meant that seafood lost some of its original texture and flavor before reaching customers.</p>
+          <p data-i18n="Rather than accepting this limitation, the second generation of the Lin family began experimenting with modern freezing technology and improved cold-chain logistics.">Rather than accepting this limitation, the second generation of the Lin family began experimenting with modern freezing technology and improved cold-chain logistics.</p>
+          <p data-i18n="In 2012, the family introduced its first flash-freezing facility, allowing freshly harvested shrimp to be processed and frozen within hours. This marked an important turning point for the business.">In 2012, the family introduced its first flash-freezing facility, allowing freshly harvested shrimp to be processed and frozen within hours. This marked an important turning point for the business.</p>
+          <p data-i18n="By 2018, the family officially established Shrihmp, transforming a local aquaculture operation into a direct-to-consumer seafood brand.">By 2018, the family officially established Shrihmp, transforming a local aquaculture operation into a direct-to-consumer seafood brand.</p>
+          <p data-i18n="Today, Shrihmp combines traditional Taiwanese aquaculture knowledge with modern food-processing technology. We continue to work closely with local farms, carefully selecting each harvest and delivering quality seafood directly to households.">Today, Shrihmp combines traditional Taiwanese aquaculture knowledge with modern food-processing technology. We continue to work closely with local farms, carefully selecting each harvest and delivering quality seafood directly to households.</p>
+          <p><strong data-i18n="Our mission remains unchanged: to bring the natural sweetness of Taiwan's coastal harvest straight to your kitchen.">Our mission remains unchanged: to bring the natural sweetness of Taiwan's coastal harvest straight to your kitchen.</strong></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">© <span data-year>2026</span> <span data-i18n="Shrihmp Seafood. Fresh Taiwan Shrimp &amp; Coastal Selections.">Shrihmp Seafood. Fresh Taiwan Shrimp &amp; Coastal Selections.</span></footer>
+  <div class="toast" id="site-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

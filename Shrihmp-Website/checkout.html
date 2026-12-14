@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review your Shrihmp demo order and delivery details." data-i18n-content="meta.checkout">
+  <title data-i18n="title.checkout">Checkout Demo | Shrihmp</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/shrihmp_logo.jpeg" alt="Shrihmp" data-i18n-alt="Shrihmp"></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu" data-i18n-aria-label="Open menu"><span></span><span></span><span></span></button>
+      <a class="cart-link" href="checkout.html" aria-current="page" aria-label="Shopping cart" data-i18n-aria-label="Shopping cart"><svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span data-cart-count>Cart (0)</span></a>
+      <label class="language-control desktop-language-control"><span class="sr-only" data-i18n="Language">Language</span><select class="language-select" data-language-select aria-label="Language" data-i18n-aria-label="Language"><option value="en" data-i18n="English">English</option><option value="zh-TW" data-i18n="Traditional Chinese (Taiwan)">Traditional Chinese (Taiwan)</option></select></label>
+      <ul class="nav-list" id="primary-nav">
+        <li><a class="nav-link" href="index.html" data-i18n="Home">Home</a></li>
+        <li><a class="nav-link" href="catalog.html" data-i18n="Catalog">Catalog</a></li>
+        <li><a class="nav-link" href="combos.html" data-i18n="Combos">Combos</a></li>
+        <li><a class="nav-link" href="shipping.html" data-i18n="Shipping Info">Shipping Info</a></li>
+        <li><a class="nav-link" href="about.html" data-i18n="About Us">About Us</a></li>
+        <li class="mobile-language-control"><label class="language-control"><span class="sr-only" data-i18n="Language">Language</span><select class="language-select" data-language-select aria-label="Language" data-i18n-aria-label="Language"><option value="en" data-i18n="English">English</option><option value="zh-TW" data-i18n="Traditional Chinese (Taiwan)">Traditional Chinese (Taiwan)</option></select></label></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="demo-banner"><strong data-i18n="Demo Mode">Demo Mode</strong><span data-i18n="This is just a demo — educational prototype only. No real orders or payments are processed.">This is just a demo — educational prototype only. No real orders or payments are processed.</span></div>
+  <main class="page-section">
+    <div class="container">
+      <p class="eyebrow" data-i18n="Shopping Cart → Checkout → Confirmation">Shopping Cart → Checkout → Confirmation</p>
+      <h1 class="page-title" data-i18n="Shrihmp Checkout">Shrihmp Checkout</h1>
+      <p class="page-intro" data-i18n="Review your order and enter delivery details to preview the demo receipt. Please do not enter sensitive personal or real payment information.">Review your order and enter delivery details to preview the demo receipt. Please do not enter sensitive personal or real payment information.</p>
+      <div class="demo-actions">
+        <button class="button button-secondary" type="button" id="load-sample-order" data-i18n="Load Sample Demo Order">Load Sample Demo Order</button>
+        <button class="button button-secondary" type="button" id="clear-cart" data-i18n="Clear Cart">Clear Cart</button>
+      </div>
+      <section class="checkout-layout" id="checkout-main">
+        <div class="checkout-main">
+          <section class="panel" aria-labelledby="items-heading">
+            <h2 id="items-heading" data-i18n="1. Select Your Items">1. Select Your Items</h2>
+            <p data-i18n="Adjust quantities using + or −. Demo prices are shown for educational display.">Adjust quantities using + or −. Demo prices are shown for educational display.</p>
+            <div class="checkout-items" id="checkout-items"></div>
+          </section>
+          <section class="panel" aria-labelledby="delivery-heading">
+            <h2 id="delivery-heading" data-i18n="2. Delivery &amp; Payment Details">2. Delivery &amp; Payment Details</h2>
+            <form id="checkout-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="customer-name" data-i18n="Recipient Name *">Recipient Name *</label>
+                  <input id="customer-name" name="name" type="text" autocomplete="name" placeholder="e.g. Demo Customer" data-i18n-placeholder="e.g. Demo Customer" required>
+                </div>
+                <div class="form-group">
+                  <label for="customer-phone" data-i18n="Mobile Phone *">Mobile Phone *</label>
+                  <input id="customer-phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g. 0912-345-678" data-i18n-placeholder="e.g. 0912-345-678" required>
+                </div>
+                <div class="form-group full-width">
+                  <label for="customer-address" data-i18n="Delivery Address *">Delivery Address *</label>
+                  <input id="customer-address" name="address" type="text" autocomplete="street-address" placeholder="e.g. No. 123, University Rd., Douliu City, Yunlin County" data-i18n-placeholder="e.g. No. 123, University Rd., Douliu City, Yunlin County" required>
+                </div>
+                <div class="form-group">
+                  <label for="delivery-slot" data-i18n="Delivery Time">Delivery Time</label>
+                  <select id="delivery-slot" name="delivery-slot">
+                    <option value="anytime" data-i18n="Anytime (09:00 – 18:00)">Anytime (09:00 – 18:00)</option>
+                    <option value="morning" data-i18n="Morning (09:00 – 13:00)">Morning (09:00 – 13:00)</option>
+                    <option value="afternoon" data-i18n="Afternoon (14:00 – 18:00)">Afternoon (14:00 – 18:00)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="payment-method" data-i18n="Payment Method (Demo)">Payment Method (Demo)</label>
+                  <select id="payment-method" name="payment-method">
+                    <option value="cod" data-i18n="Cash on Delivery">Cash on Delivery</option>
+                    <option value="bank-transfer" data-i18n="Bank Transfer / ATM">Bank Transfer / ATM</option>
+                    <option value="line-pay" data-i18n="LINE Pay (Demo)">LINE Pay (Demo)</option>
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label for="customer-note" data-i18n="Notes (Optional)">Notes (Optional)</label>
+                  <textarea id="customer-note" name="note" placeholder="Optional delivery notes…" data-i18n-placeholder="Optional delivery notes…"></textarea>
+                </div>
+              </div>
+              <p class="form-error" id="checkout-error" role="alert" hidden></p>
+              <button class="button" type="submit" data-i18n="Proceed to Demo Checkout">Proceed to Demo Checkout</button>
+            </form>
+          </section>
+        </div>
+        <aside>
+          <section class="summary-card" aria-label="Order Summary" data-i18n-aria-label="Order Summary">
+            <h2 data-i18n="Order Summary">Order Summary</h2>
+            <div class="summary-list" id="summary-list"><p data-i18n="Your order items will appear here.">Your order items will appear here.</p></div>
+            <div class="summary-line"><span data-i18n="Subtotal">Subtotal</span><strong id="subtotal">NT$0</strong></div>
+            <div class="summary-line"><span data-i18n="Shipping">Shipping</span><strong id="shipping">—</strong></div>
+            <div class="summary-total"><span data-i18n="Estimated Total">Estimated Total</span><strong id="total">NT$0</strong></div>
+            <p class="combo-note"><span data-i18n="Frozen Delivery · Careful Packaging">Frozen Delivery · Careful Packaging</span><br><em data-i18n="*This is a demo — no real charge will occur.">*This is a demo — no real charge will occur.</em></p>
+          </section>
+          <section class="shipping-box">
+            <strong id="shipping-message"></strong>
+            <div class="shipping-track" aria-hidden="true"><div class="shipping-progress" id="shipping-progress" style="width: 0%"></div></div>
+            <small data-i18n="Proposed free shipping on orders of NT$3,000 or more (NT$160 cold-chain delivery otherwise).">Proposed free shipping on orders of NT$3,000 or more (NT$160 cold-chain delivery otherwise).</small>
+          </section>
+        </aside>
+      </section>
+      <section class="confirmation-card" id="order-confirmation" tabindex="-1" aria-live="polite" hidden>
+        <p class="eyebrow" data-i18n="Demo receipt — this is just a demo">Demo receipt — this is just a demo</p>
+        <h1 data-i18n="Demo Checkout Successful!">Demo Checkout Successful!</h1>
+        <p><span data-i18n="No real order or payment has been processed. Your simulated order reference is">No real order or payment has been processed. Your simulated order reference is</span> <strong id="confirmation-reference"></strong>.</p>
+        <div class="confirmation-items" id="confirmation-details"></div>
+        <a class="button button-secondary" href="catalog.html" data-i18n="Continue Shopping">Continue Shopping</a>
+      </section>
+      <aside class="panel" style="margin-top: 24px">
+        <strong data-i18n="Our Proposal — This Is Just a Demo">Our Proposal — This Is Just a Demo</strong>
+        <p data-i18n="This checkout page is for educational demonstration only. No actual payments, deliveries, or orders are processed. Demo prices are not real selling prices. Taiwan shrimp market price is subject to change. Product availability and shipping policies are subject to confirmation.">This checkout page is for educational demonstration only. No actual payments, deliveries, or orders are processed. Demo prices are not real selling prices. Taiwan shrimp market price is subject to change. Product availability and shipping policies are subject to confirmation.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">© <span data-year>2026</span> <span data-i18n="Shrihmp Seafood. Fresh Taiwan Shrimp &amp; Coastal Selections.">Shrihmp Seafood. Fresh Taiwan Shrimp &amp; Coastal Selections.</span></footer>
+  <div class="toast" id="site-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

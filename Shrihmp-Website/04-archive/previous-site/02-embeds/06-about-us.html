@@ -1,0 +1,535 @@
+<div id="shrihmp-company">
+  <style>
+    :root {
+      --bg-page: #F7FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #EFF6F6;
+      --brand-dark: #0F3D46;
+      --brand-teal: #1F7A7A;
+      --accent-coral: #E85A3C;
+      --accent-hover: #D1482B;
+      --accent-soft: #FFF1EE;
+      --text-body: #334155;
+      --border-subtle: #E2E8F0;
+    }
+
+    #shrihmp-company {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      box-sizing: border-box;
+    }
+
+    #shrihmp-company * {
+      box-sizing: border-box;
+    }
+
+    #shrihmp-company .company-wrap {
+      max-width: 1100px;
+      margin: auto;
+      padding: 35px 22px;
+    }
+
+    #shrihmp-company .eyebrow {
+      color: var(--brand-teal);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    #shrihmp-company h2 {
+      color: var(--brand-dark);
+      font-size: clamp(27px, 4vw, 38px);
+      margin: 0 0 15px;
+      line-height: 1.2;
+    }
+
+    #shrihmp-company p {
+      color: var(--text-body);
+      line-height: 1.8;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    /* INTRODUCTION */
+
+    #shrihmp-company .intro {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 35px;
+      margin-bottom: 45px;
+    }
+
+    #shrihmp-company .intro p {
+      max-width: 760px;
+    }
+
+    #shrihmp-company .company-tag {
+      display: inline-block;
+      background: var(--bg-tint);
+      color: var(--brand-teal);
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    /* COMPANY DETAILS */
+
+    #shrihmp-company .section {
+      margin-bottom: 48px;
+    }
+
+    #shrihmp-company .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    #shrihmp-company .profile-item {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 17px;
+    }
+
+    #shrihmp-company .profile-item span {
+      display: block;
+      color: var(--text-body);
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    #shrihmp-company .profile-item strong {
+      color: var(--brand-dark);
+      font-size: 15px;
+    }
+
+    /* MISSION AND VISION */
+
+    #shrihmp-company .purpose-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 25px;
+    }
+
+    #shrihmp-company .purpose-card {
+      padding: 27px;
+      background: var(--brand-dark);
+      color: var(--bg-surface);
+      border-radius: 12px;
+    }
+
+    #shrihmp-company .purpose-card h3 {
+      font-size: 20px;
+      margin: 0 0 12px;
+      color: var(--bg-surface);
+    }
+
+    #shrihmp-company .purpose-card p {
+      color: var(--bg-tint);
+    }
+
+    #shrihmp-company .purpose-icon {
+      font-size: 27px;
+      margin-bottom: 15px;
+    }
+
+    /* CORE VALUES */
+
+    #shrihmp-company .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    #shrihmp-company .value-card {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-subtle);
+      padding: 22px 17px;
+      border-radius: 12px;
+      border-bottom: 3px solid var(--brand-teal);
+    }
+
+    #shrihmp-company .value-card .icon {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    #shrihmp-company .value-card h3 {
+      font-size: 16px;
+      color: var(--brand-dark);
+      margin: 0 0 10px;
+    }
+
+    #shrihmp-company .value-card p {
+      color: var(--text-body);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* CONTACT */
+
+    #shrihmp-company .contact-box {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 32px;
+    }
+
+    #shrihmp-company .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    #shrihmp-company .contact-item span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-body);
+      margin-bottom: 6px;
+    }
+
+    #shrihmp-company .contact-item strong {
+      color: var(--brand-dark);
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    #shrihmp-company .email-button {
+      display: inline-block;
+      border: none;
+      background: var(--brand-teal);
+      color: var(--bg-surface);
+      padding: 11px 19px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: background-color 0.2s ease;
+    }
+
+    #shrihmp-company .email-button:hover {
+      background: var(--brand-dark);
+    }
+
+    /* BOTTOM CATALOG CTA */
+
+    #shrihmp-company .bottom-cta {
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    #shrihmp-company .catalog-button {
+      display: inline-block;
+      background: var(--accent-coral);
+      color: var(--bg-surface);
+      text-decoration: none;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 4px 12px rgba(232, 90, 60, 0.25);
+    }
+
+    #shrihmp-company .catalog-button:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    #shrihmp-company .footer {
+      text-align: center;
+      padding: 25px 10px 5px;
+      color: var(--text-body);
+      font-size: 12px;
+    }
+
+    /* MOBILE RESPONSIVENESS */
+
+    @media (max-width: 650px) {
+      #shrihmp-company .company-wrap {
+        padding: 20px 12px;
+      }
+
+      #shrihmp-company .intro {
+        padding: 25px 20px;
+      }
+
+      #shrihmp-company .profile-grid,
+      #shrihmp-company .purpose-grid,
+      #shrihmp-company .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      #shrihmp-company .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      #shrihmp-company .contact-box {
+        padding: 23px 18px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      #shrihmp-company .values-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #shrihmp-company {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+    }
+  </style>
+
+  <div class="company-wrap">
+
+    <!-- INTRODUCTION -->
+    <section class="intro">
+      <div class="company-tag">EST. 2018 · YUNLIN, TAIWAN</div>
+      <div class="eyebrow">Who We Are</div>
+      <h2>Bringing Taiwan's Coastal Freshness to Your Table.</h2>
+      <p>
+        Shrihmp Seafood Co., Ltd. is a Taiwanese seafood brand
+        built around quality, freshness, and responsible aquaculture.
+        Inspired by generations of coastal farming experience, we
+        combine traditional knowledge with modern flash-freezing
+        technology to deliver premium shrimp directly to households.
+      </p>
+    </section>
+
+    <!-- COMPANY PROFILE -->
+    <section class="section">
+      <div class="eyebrow">Company Overview</div>
+      <h2>Get to Know Shrihmp</h2>
+      <p>
+        From our roots in Taiwan's coastal communities to our
+        growing online seafood business, we are committed to
+        making quality seafood more accessible.
+      </p>
+
+      <div class="profile-grid">
+        <div class="profile-item">
+          <span>Company Name</span>
+          <strong>Shrihmp Seafood Co., Ltd.</strong>
+        </div>
+
+        <div class="profile-item">
+          <span>Chinese Name</span>
+          <strong>蝦鮮直送股份有限公司</strong>
+        </div>
+
+        <div class="profile-item">
+          <span>Year Established</span>
+          <strong>2018</strong>
+        </div>
+
+        <div class="profile-item">
+          <span>Family Business Origin</span>
+          <strong>1998</strong>
+        </div>
+
+        <div class="profile-item">
+          <span>Headquarters</span>
+          <strong>Yunlin County, Taiwan</strong>
+        </div>
+
+        <div class="profile-item">
+          <span>Industry</span>
+          <strong>Seafood &amp; Aquaculture</strong>
+        </div>
+
+        <div class="profile-item">
+          <span>Business Model</span>
+          <strong>B2C &amp; B2B E-commerce</strong>
+        </div>
+
+        <div class="profile-item">
+          <span>Main Products</span>
+          <strong>Flash-Frozen Shrimp</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION AND VISION -->
+    <section class="section">
+      <div class="eyebrow">Our Purpose</div>
+      <h2>Mission &amp; Vision</h2>
+
+      <div class="purpose-grid">
+        <div class="purpose-card">
+          <div class="purpose-icon">🌊</div>
+          <h3>Our Mission</h3>
+          <p>
+            To make high-quality Taiwanese seafood accessible
+            to every household through responsible aquaculture,
+            modern preservation technology, and reliable
+            cold-chain delivery.
+          </p>
+        </div>
+
+        <div class="purpose-card">
+          <div class="purpose-icon">🐚</div>
+          <h3>Our Vision</h3>
+          <p>
+            To become one of Taiwan's most trusted online
+            seafood brands, recognized for freshness,
+            transparency, and strong relationships with
+            local coastal farming communities.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE VALUES -->
+    <section class="section">
+      <div class="eyebrow">What We Believe In</div>
+      <h2>Our Core Values</h2>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="icon">🦐</div>
+          <h3>Freshness First</h3>
+          <p>
+            We prioritize rapid processing and flash-freezing
+            to preserve the natural quality of every harvest.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="icon">🌱</div>
+          <h3>Responsible Farming</h3>
+          <p>
+            We work with partner farms that follow monitored
+            water-quality and responsible farming practices.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="icon">❄️</div>
+          <h3>Quality &amp; Reliability</h3>
+          <p>
+            Every order is handled with care, from processing
+            and packaging to final delivery.
+          </p>
+        </div>
+
+        <div class="value-card">
+          <div class="icon">🏡</div>
+          <h3>Family Connection</h3>
+          <p>
+            We believe good food brings people together,
+            and every family deserves quality seafood.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT INFORMATION -->
+    <section class="contact-box">
+      <div class="eyebrow">Get in Touch</div>
+      <h2>Contact Information</h2>
+      <p>
+        Have questions about our products or orders?
+        Our team is here to help.
+      </p>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span>Company</span>
+          <strong>Shrihmp Seafood Co., Ltd.</strong>
+        </div>
+
+        <div class="contact-item">
+          <span>Phone</span>
+          <strong>+886-5-799-2818</strong>
+        </div>
+
+        <div class="contact-item">
+          <span>Email</span>
+          <strong>service@shrihmp.com</strong>
+        </div>
+
+        <div class="contact-item">
+          <span>Business Hours</span>
+          <strong>Mon – Fri, 09:00 – 17:00</strong>
+        </div>
+
+        <div class="contact-item">
+          <span>Office Address</span>
+          <strong>
+            No. 88, Haifeng Road, Kouhu Township,
+            Yunlin County, Taiwan
+          </strong>
+        </div>
+
+        <div class="contact-item">
+          <span>Business Type</span>
+          <strong>Online Seafood Retail &amp; Wholesale</strong>
+        </div>
+      </div>
+
+      <button class="email-button" id="shrihmp-copy-email">
+        Copy Email Address
+      </button>
+    </section>
+
+    <!-- ACCENT CTA BUTTON -->
+    <div class="bottom-cta">
+      <a href="../../../catalog.html" target="_blank" rel="noopener noreferrer" class="catalog-button">
+        Explore Shrimp &amp; Prawn Catalog ↗
+      </a>
+    </div>
+
+    <div class="footer">
+      © <span id="shrihmp-year">2026</span>
+      Shrihmp Seafood Co., Ltd. All Rights Reserved.
+      <br><br>
+      From Taiwan's Coast to Your Kitchen.
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.getElementById("shrihmp-company");
+      if (!root) return;
+
+      const year = root.querySelector("#shrihmp-year");
+      year.textContent = new Date().getFullYear();
+
+      const button = root.querySelector("#shrihmp-copy-email");
+
+      button.addEventListener("click", async function () {
+        const email = "service@shrihmp.com";
+
+        try {
+          await navigator.clipboard.writeText(email);
+          button.textContent = "Email Copied!";
+        } catch (error) {
+          button.textContent = email;
+        }
+
+        setTimeout(function () {
+          button.textContent = "Copy Email Address";
+        }, 2500);
+      });
+    })();
+  </script>
+</div>

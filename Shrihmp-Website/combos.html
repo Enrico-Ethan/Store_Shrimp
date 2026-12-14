@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover Shrihmp shrimp combo packs for everyday meals and gatherings." data-i18n-content="meta.combos">
+  <title data-i18n="title.combos">Shrimp Combo Collection | Shrihmp</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation" data-i18n-aria-label="Main navigation">
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/shrihmp_logo.jpeg" alt="Shrihmp" data-i18n-alt="Shrihmp"></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu" data-i18n-aria-label="Open menu"><span></span><span></span><span></span></button>
+      <a class="cart-link" href="checkout.html" aria-label="Shopping cart" data-i18n-aria-label="Shopping cart"><svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span data-cart-count>Cart (0)</span></a>
+      <label class="language-control desktop-language-control"><span class="sr-only" data-i18n="Language">Language</span><select class="language-select" data-language-select aria-label="Language" data-i18n-aria-label="Language"><option value="en" data-i18n="English">English</option><option value="zh-TW" data-i18n="Traditional Chinese (Taiwan)">Traditional Chinese (Taiwan)</option></select></label>
+      <ul class="nav-list" id="primary-nav">
+        <li><a class="nav-link" href="index.html" data-i18n="Home">Home</a></li>
+        <li><a class="nav-link" href="catalog.html" data-i18n="Catalog">Catalog</a></li>
+        <li><a class="nav-link" href="combos.html" aria-current="page" data-i18n="Combos">Combos</a></li>
+        <li><a class="nav-link" href="shipping.html" data-i18n="Shipping Info">Shipping Info</a></li>
+        <li><a class="nav-link" href="about.html" data-i18n="About Us">About Us</a></li>
+        <li class="mobile-language-control"><label class="language-control"><span class="sr-only" data-i18n="Language">Language</span><select class="language-select" data-language-select aria-label="Language" data-i18n-aria-label="Language"><option value="en" data-i18n="English">English</option><option value="zh-TW" data-i18n="Traditional Chinese (Taiwan)">Traditional Chinese (Taiwan)</option></select></label></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section class="home-hero" style="min-height: 330px">
+      <div class="hero-photo"><img data-fallback src="assets/shrihmp.jpeg" alt="Shrihmp shrimp banner" data-i18n-alt="Shrihmp shrimp banner"></div>
+      <div class="container hero-layout" style="grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 48px">
+        <div>
+          <p class="eyebrow" style="color: var(--bg-surface)" data-i18n="Shrimp Combo Collection">Shrimp Combo Collection</p>
+          <h1 data-i18n="More Shrimp, More Happiness!">More Shrimp, More Happiness!</h1>
+          <p class="hero-copy" data-i18n="Discover a variety of shrimp in one delicious combination. Perfect for every occasion, from everyday meals to special gatherings.">Discover a variety of shrimp in one delicious combination. Perfect for every occasion, from everyday meals to special gatherings.</p>
+        </div>
+      </div>
+    </section>
+    <section class="page-section">
+      <div class="container">
+        <h2 class="page-title" style="text-align: center" data-i18n="Our shrimp combo collection">Our shrimp combo collection</h2>
+        <p class="page-intro" style="margin-right: auto; margin-left: auto; text-align: center" data-i18n="Choose a curated pack, then add it to your cart for checkout.">Choose a curated pack, then add it to your cart for checkout.</p>
+        <section class="combo-grid" id="combo-grid" aria-label="Shrimp combo packages" data-i18n-aria-label="Shrimp combo packages">
+          <article class="combo-card" data-combo-card>
+            <div class="combo-photo"><img data-fallback src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Happy Feast Combo Seafood Platter" data-i18n-alt="Happy Feast Combo Seafood Platter" loading="lazy"></div>
+            <div class="combo-body">
+              <h2 data-i18n="Happy Feast Combo">Happy Feast Combo</h2>
+              <p class="combo-subtitle" data-i18n="Coastal Feast · Pack A">Coastal Feast · Pack A</p>
+              <strong class="price">NT$400</strong>
+              <p class="combo-weight" data-i18n="600 g · Demo price">600 g · Demo price</p>
+              <p data-i18n="Bring the seafood feast home with a generous selection of assorted shrimp, perfect for family dinners and celebrations.">Bring the seafood feast home with a generous selection of assorted shrimp, perfect for family dinners and celebrations.</p>
+              <p class="combo-note" data-i18n="Ideal for family gatherings, BBQs and hot pot parties.">Ideal for family gatherings, BBQs and hot pot parties.</p>
+              <div class="product-actions">
+                <div class="quantity-control" aria-label="Quantity for Happy Feast Combo" data-i18n-aria-label="Quantity for Happy Feast Combo"><button type="button" data-qty-action="decrease" aria-label="Decrease quantity" data-i18n-aria-label="Decrease quantity">−</button><output data-quantity>1</output><button type="button" data-qty-action="increase" aria-label="Increase quantity" data-i18n-aria-label="Increase quantity">+</button></div>
+                <button class="button" type="button" data-add-to-cart="happy-feast-combo" data-i18n="Add to Cart">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+          <article class="combo-card" data-combo-card>
+            <div class="combo-photo"><img data-fallback src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Happy Mini Combo Shrimp Pack" data-i18n-alt="Happy Mini Combo Shrimp Pack" loading="lazy"></div>
+            <div class="combo-body">
+              <h2 data-i18n="Happy Mini Combo">Happy Mini Combo</h2>
+              <p class="combo-subtitle" data-i18n="Everyday Mini · Pack B">Everyday Mini · Pack B</p>
+              <strong class="price">NT$220</strong>
+              <p class="combo-weight" data-i18n="300 g · Demo price">300 g · Demo price</p>
+              <p data-i18n="Enjoy a smaller selection of assorted shrimp without committing to a larger pack. Simple, convenient, and delicious.">Enjoy a smaller selection of assorted shrimp without committing to a larger pack. Simple, convenient, and delicious.</p>
+              <p class="combo-note" data-i18n="Ideal for students, small households and everyday cooking.">Ideal for students, small households and everyday cooking.</p>
+              <div class="product-actions">
+                <div class="quantity-control" aria-label="Quantity for Happy Mini Combo" data-i18n-aria-label="Quantity for Happy Mini Combo"><button type="button" data-qty-action="decrease" aria-label="Decrease quantity" data-i18n-aria-label="Decrease quantity">−</button><output data-quantity>1</output><button type="button" data-qty-action="increase" aria-label="Increase quantity" data-i18n-aria-label="Increase quantity">+</button></div>
+                <button class="button" type="button" data-add-to-cart="happy-mini-combo" data-i18n="Add to Cart">Add to Cart</button>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">© <span data-year>2026</span> <span data-i18n="Shrihmp Seafood. Fresh Taiwan Shrimp &amp; Coastal Selections.">Shrihmp Seafood. Fresh Taiwan Shrimp &amp; Coastal Selections.</span></footer>
+  <div class="toast" id="site-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

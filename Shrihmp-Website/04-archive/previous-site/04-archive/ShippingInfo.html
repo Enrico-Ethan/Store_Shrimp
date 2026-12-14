@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shrihmp | Shipping &amp; Delivery 配送資訊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-white: #FFFFFF;
+      --text-dark: #1E293B;
+      --text-body: #334155;
+      --banner-cream: #FFF8EE;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================= HERO & NAVIGATION ================= */
+    .hero-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      background-color: var(--banner-cream);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      font-size: 0.85rem;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .brand-logo-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #FFF3E0;
+      border: 1.5px solid #FDBA74;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      font-weight: 400;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: #0F172A;
+    }
+
+    .nav-links a.active {
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .nav-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-left: 6px;
+      color: #334155;
+    }
+
+    .nav-icons svg {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Hero Overlay Content */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 24px 56px;
+    }
+
+    .hero-headline {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-subtext {
+      font-size: 0.85rem;
+      color: #1E293B;
+      font-weight: 400;
+      max-width: 680px;
+      line-height: 1.5;
+    }
+
+    /* ================= MAIN SHIPPING CONTENT ================= */
+    .main-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .info-block {
+      margin-bottom: 24px;
+    }
+
+    .info-heading {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+
+    .info-text {
+      font-size: 0.82rem;
+      color: var(--text-body);
+      line-height: 1.6;
+    }
+
+    .info-list {
+      list-style-type: disc;
+      padding-left: 18px;
+      font-size: 0.82rem;
+      color: var(--text-body);
+    }
+
+    .info-list li {
+      margin-bottom: 6px;
+      line-height: 1.55;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .top-nav {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .hero-headline {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HERO HEADER WITH BANNER ================= -->
+  <header class="hero-wrapper">
+    <img src="shrihmp.jpeg" alt="Shrihmp Banner" class="hero-banner-bg" />
+
+    <!-- Top Navigation -->
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <a href="#" class="brand-logo">
+        <span class="brand-logo-icon">🦐</span>
+        <span>Shrihmp</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#">Home_test_1</a></li>
+        <li><a href="#">catalog_test</a></li>
+        <li><a href="#">Shrimp2.0</a></li>
+        <li><a href="#">Combo Pack</a></li>
+        <li><a href="#">checkout testing</a></li>
+        <li><a href="#" class="active">Shipping Info</a></li>
+        <li><a href="#">Company Info</a></li>
+        <li class="nav-icons">
+          <!-- User Icon -->
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-label="Account">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+          </svg>
+          <!-- Search Icon -->
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-label="Search">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Hero Title & Subtext -->
+    <div class="hero-content">
+      <h1 class="hero-headline">Shipping &amp; Delivery 配送資訊</h1>
+      <p class="hero-subtext">
+        Enjoy the convenience of having Taiwanese shrimp delivered to your home. Our proposed delivery service focuses on convenience, product quality, and reliable frozen transportation.
+      </p>
+    </div>
+  </header>
+
+  <!-- ================= MAIN SHIPPING DETAILS ================= -->
+  <main class="main-container">
+    <section class="info-block">
+      <h2 class="info-heading">Delivery Method 配送方式</h2>
+      <p class="info-text">
+        Our proposed shipping method is frozen home delivery through Black Cat (T-CAT), helping maintain product quality during transportation.
+      </p>
+    </section>
+
+    <section class="info-block">
+      <h2 class="info-heading">Shipping Fees 運費資訊</h2>
+      <ul class="info-list">
+        <li>Orders of NT$3,000 or more: Free shipping</li>
+        <li>Orders below NT$3,000: Shipping fee calculated when ordering</li>
+      </ul>
+    </section>
+
+    <section class="info-block">
+      <h2 class="info-heading">Delivery Time 配送時間</h2>
+      <p class="info-text">
+        Arrival dates depend on the courier's delivery schedule. Delivery times may vary during public holidays and peak seasons.
+      </p>
+    </section>
+
+    <section class="info-block">
+      <h2 class="info-heading">Receiving Your Order 收貨須知</h2>
+      <ul class="info-list">
+        <li>Please ensure someone is available to receive your package</li>
+        <li>Store your shrimp in the freezer immediately after receiving it.</li>
+        <li>Taiwan shrimp can be stored frozen for up to three months.</li>
+      </ul>
+    </section>
+
+    <section class="info-block">
+      <h2 class="info-heading">Important Notice</h2>
+      <p class="info-text">
+        This website is a student e-commerce project. The proposed shipping services are for demonstration purposes only and do not represent confirmed commercial offers.
+      </p>
+    </section>
+  </main>
+
+</body>
+</html>

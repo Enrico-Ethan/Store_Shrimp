@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shrihmp Seafood | Shrimp &amp; Prawn Catalog</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #F7FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #EFF6F6;
+      --brand-dark: #0F3D46;
+      --brand-teal: #1F7A7A;
+      --accent-coral: #E85A3C;
+      --accent-hover: #D1482B;
+      --accent-soft: #FFF1EE;
+      --text-body: #334155;
+      --border-subtle: #E2E8F0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      overflow-x: hidden;
+    }
+
+    /* Brand Palette Utility Helpers */
+    .bg-coastal-deep { background-color: var(--brand-dark); }
+    .text-coastal-deep { color: var(--brand-dark); }
+    .border-coastal-deep { border-color: var(--brand-dark); }
+
+    .bg-ocean-teal { background-color: var(--brand-teal); }
+    .text-ocean-teal { color: var(--brand-teal); }
+    .border-ocean-teal { border-color: var(--brand-teal); }
+
+    .bg-coral-accent { background-color: var(--accent-coral); }
+    .text-coral-accent { color: var(--accent-coral); }
+    .border-coral-accent { border-color: var(--accent-coral); }
+
+    /* Smooth Card Image Zoom */
+    .product-card-img {
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-card:hover .product-card-img {
+      transform: scale(1.05);
+    }
+
+    /* Custom Scrollbar for Drawer & Modal */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-tint);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-subtle);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-body);
+    }
+  
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+    @media (max-width: 768px) { html, body { max-width: 100%; overflow-x: hidden; } }
+  </style>
+</head>
+<body class="antialiased selection:bg-[var(--brand-teal)] selection:text-[var(--bg-surface)]">
+
+  <!-- ========================================================= -->
+  <!-- STICKY TOP HEADER & CART TRIGGER                          -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-30 bg-[var(--brand-dark)] text-[var(--bg-surface)] shadow-md border-b border-[var(--bg-surface)]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-[var(--brand-teal)] flex items-center justify-center shrink-0 shadow-inner border border-[var(--bg-surface)]/15">
+          <!-- Shrimp SVG Emblem -->
+          <svg class="w-6 h-6 text-[var(--bg-surface)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11c0 4.418-3.582 8-8 8a7.963 7.963 0 01-5.657-2.343A7.963 7.963 0 013 11c0-4.418 3.582-8 8-8 3.314 0 6 2.239 6 5s-2.686 5-6 5c-1.657 0-3-1.12-3-2.5S9.343 8 11 8" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-[var(--bg-surface)] truncate">
+            Shrihmp Seafood <span class="hidden sm:inline font-normal text-[var(--bg-tint)]">| Shrimp &amp; Prawn Catalog</span>
+          </h1>
+          <p class="text-xs text-[var(--bg-tint)]/80 hidden sm:block">
+            Flash-Frozen at -35°C &bull; Sustainably Harvested Catch
+          </p>
+        </div>
+      </div>
+
+      <!-- Cart Trigger Button -->
+      <button
+        id="open-cart-btn"
+        type="button"
+        aria-label="Open shopping cart"
+        class="relative inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[var(--accent-coral)] hover:bg-[var(--accent-hover)] active:scale-95 text-[var(--bg-surface)] font-semibold text-sm shadow-md transition-all cursor-pointer shrink-0"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+        </svg>
+        <span class="hidden md:inline">Cart</span>
+        <span id="header-cart-badge" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold rounded-full bg-[var(--brand-dark)] text-[var(--bg-surface)]">
+          0 kg
+        </span>
+        <span id="header-cart-total" class="hidden sm:inline text-xs font-bold text-[var(--bg-surface)]/95 border-l border-[var(--bg-surface)]/25 pl-2.5">
+          NT$0
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- MAIN CATALOG SECTION                                      -->
+  <!-- ========================================================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- Search & Category Filter Controls -->
+    <section class="mb-8 bg-[var(--bg-surface)] p-4 sm:p-5 rounded-2xl border border-[var(--border-subtle)] shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Live Search Input -->
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-[var(--text-body)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search by name, scientific name, flavor, origin, or cooking style..."
+            aria-label="Search Shrimp and Prawn Catalog"
+            class="w-full pl-11 pr-10 py-2.5 text-sm sm:text-base text-[var(--brand-dark)] bg-[var(--bg-page)] border border-[var(--border-subtle)] rounded-xl focus:outline-none focus:bg-[var(--bg-surface)] focus:border-[var(--brand-teal)] focus:ring-2 focus:ring-[var(--brand-teal)]/20 transition-all"
+          />
+          <button
+            type="button"
+            id="clear-search-btn"
+            aria-label="Clear search"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[var(--bg-tint)] hover:bg-[var(--bg-tint)] text-[var(--brand-dark)] text-sm font-bold items-center justify-center cursor-pointer"
+          >
+            &times;
+          </button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0" role="group" aria-label="Filter by category">
+          <button
+            type="button"
+            data-category="All"
+            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-[var(--brand-dark)] text-[var(--bg-surface)] shadow-sm"
+          >
+            All (6)
+          </button>
+          <button
+            type="button"
+            data-category="Shrimp"
+            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-[var(--bg-page)] text-[var(--text-body)] hover:bg-[var(--bg-tint)] border border-[var(--border-subtle)]"
+          >
+            Shrimp (3)
+          </button>
+          <button
+            type="button"
+            data-category="Prawn"
+            class="filter-pill px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-[var(--bg-page)] text-[var(--text-body)] hover:bg-[var(--bg-tint)] border border-[var(--border-subtle)]"
+          >
+            Prawn (3)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty Search State -->
+    <div id="no-results" class="hidden text-center py-14 px-6 bg-[var(--bg-surface)] rounded-2xl border border-dashed border-[var(--border-subtle)]">
+      <div class="w-12 h-12 rounded-full bg-[var(--bg-page)] text-[var(--brand-teal)] mx-auto flex items-center justify-center mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-[var(--brand-dark)]">No matching seafood found</h3>
+      <p class="text-sm text-[var(--text-body)] mt-1">Try searching for "Tiger", "Whiteleg", "Grill", "Sweet", or reset your filters.</p>
+      <button
+        type="button"
+        id="reset-filters-btn"
+        class="mt-4 px-4 py-2 rounded-xl bg-[var(--brand-teal)] text-[var(--bg-surface)] text-sm font-semibold hover:bg-[var(--brand-dark)] transition-colors cursor-pointer"
+      >
+        Reset Filters
+      </button>
+    </div>
+
+    <!-- 3-Column Responsive Product Grid -->
+    <section id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7" aria-label="Shrimp and Prawn Product Grid">
+      <!-- Cards injected dynamically via JavaScript -->
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- PRODUCT DETAIL MODAL                                      -->
+  <!-- ========================================================= -->
+  <div
+    id="product-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-product-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-[var(--brand-dark)]/70 backdrop-blur-sm"
+  >
+    <div class="relative w-full max-w-4xl max-h-[92vh] bg-[var(--bg-surface)] rounded-3xl shadow-2xl border border-[var(--border-subtle)] overflow-hidden flex flex-col">
+      <!-- Close Modal Button -->
+      <button
+        type="button"
+        id="close-modal-btn"
+        aria-label="Close product details"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[var(--bg-surface)]/95 hover:bg-[var(--bg-surface)] text-[var(--brand-dark)] shadow-md border border-[var(--border-subtle)] flex items-center justify-center text-xl font-bold transition-transform hover:scale-105 cursor-pointer"
+      >
+        &times;
+      </button>
+
+      <!-- Scrollable Modal Body -->
+      <div id="modal-body" class="overflow-y-auto">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE-OUT SHOPPING CART DRAWER                            -->
+  <!-- ========================================================= -->
+  <div
+    id="cart-backdrop"
+    class="fixed inset-0 z-50 hidden bg-[var(--brand-dark)]/60 backdrop-blur-xs transition-opacity"
+  ></div>
+
+  <aside
+    id="cart-drawer"
+    aria-label="Shopping Cart"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[var(--bg-surface)] shadow-2xl border-l border-[var(--border-subtle)] transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+  >
+    <!-- Cart Header -->
+    <div class="px-5 py-4 bg-[var(--brand-dark)] text-[var(--bg-surface)] flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5 text-[var(--accent-coral)]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+        </svg>
+        <h2 class="text-lg font-bold tracking-tight">Your Seafood Order</h2>
+      </div>
+      <button
+        type="button"
+        id="close-cart-btn"
+        aria-label="Close shopping cart"
+        class="w-9 h-9 rounded-full bg-[var(--bg-surface)]/10 hover:bg-[var(--bg-surface)]/20 text-[var(--bg-surface)] flex items-center justify-center text-xl font-bold cursor-pointer transition-colors"
+      >
+        &times;
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress Bar (NT$3,000 threshold) -->
+    <div class="px-5 py-3 bg-[var(--bg-page)] border-b border-[var(--border-subtle)]">
+      <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+        <span id="shipping-status-text" class="text-[var(--brand-dark)]">
+          Add NT$3,000 for FREE Cold-Chain Delivery
+        </span>
+        <span id="shipping-percent-text" class="text-[var(--brand-teal)]">0%</span>
+      </div>
+      <div class="w-full h-2 rounded-full bg-[var(--bg-tint)] overflow-hidden">
+        <div
+          id="shipping-progress-bar"
+          class="h-full bg-[var(--brand-teal)] rounded-full transition-all duration-300"
+          style="width: 0%"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Cart items or empty state rendered via JS -->
+    </div>
+
+    <!-- Checkout Confirmation Banner (Hidden until Proceed to Checkout clicked) -->
+    <div id="checkout-confirmation" class="hidden mx-5 mb-4 p-4 rounded-2xl bg-[var(--bg-tint)] border border-[var(--border-subtle)] text-[var(--brand-dark)]">
+      <div class="flex items-start gap-3">
+        <div class="w-7 h-7 rounded-full bg-[var(--brand-teal)] text-[var(--bg-surface)] flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm">
+          ✓
+        </div>
+        <div>
+          <h4 class="font-bold text-sm">Order Summary Ready!</h4>
+          <p id="checkout-summary-text" class="text-xs text-[var(--brand-dark)] mt-1 leading-relaxed"></p>
+          <button
+            type="button"
+            id="finish-order-btn"
+            class="mt-2.5 px-3 py-1.5 rounded-lg bg-[var(--brand-teal)] hover:bg-[var(--brand-dark)] text-[var(--bg-surface)] text-xs font-semibold cursor-pointer"
+          >
+            Complete &amp; Clear Order
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Footer -->
+    <div class="p-5 bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] space-y-3">
+      <div class="flex items-center justify-between text-sm text-[var(--text-body)]">
+        <span>Total Weight</span>
+        <span id="cart-total-weight" class="font-semibold text-[var(--brand-dark)]">0 kg</span>
+      </div>
+      <div class="flex items-center justify-between text-base font-extrabold text-[var(--brand-dark)]">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" class="text-xl text-[var(--accent-coral)]">NT$0</span>
+      </div>
+
+      <div class="flex items-center gap-2.5 pt-1">
+        <button
+          type="button"
+          id="clear-cart-btn"
+          class="px-3.5 py-3 rounded-xl border border-[var(--border-subtle)] hover:bg-[var(--bg-tint)] text-xs font-semibold text-[var(--text-body)] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          disabled
+        >
+          Clear
+        </button>
+        <button
+          type="button"
+          id="checkout-btn"
+          class="flex-1 py-3 px-4 rounded-xl bg-[var(--accent-coral)] hover:bg-[var(--accent-hover)] text-[var(--bg-surface)] font-bold text-sm shadow-md transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          disabled
+        >
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast-notification"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div class="px-4 py-2.5 rounded-full bg-[var(--brand-dark)] text-[var(--bg-surface)] text-sm font-semibold shadow-xl border border-[var(--bg-surface)]/15 flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-[var(--accent-coral)]"></span>
+      <span id="toast-message">Added to cart</span>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC & UNIFIED PRODUCT DATA                  -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * Unified Product Catalog Data:
+     * - Exact image URLs preserved from catalog_1
+     * - Flavor profiles from catalog_1
+     * - Scientific names, origin, sourcing, frozen time & cooking instructions from catalog_2
+     */
+    const products = [
+      {
+        id: "blue-shrimp",
+        name: "Blue Shrimp",
+        scientificName: "Litopenaeus stylirostris",
+        type: "Shrimp",
+        price: 271,
+        priceLabel: "271 NT$/kg",
+        imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHRDP_vAHeyyOcwFo2gRYHMc4-B_ZmEgOMOrNbPRuBmIz358srS_V5gt8&s=10",
+        shortFlavor: "Mild, clean ocean sweetness with a delicate shell and soft, juicy bite.",
+        flavorProfile: "A sleek coastal shrimp prized for its delicate shell and tender meat. It offers a mild, clean ocean sweetness with a soft, juicy bite that shines in light steaming or garlic butter sautés.",
+        frozenTime: "3 Months (Flash-Frozen at -35°C)",
+        origin: "Native to the Eastern Pacific coast, prized for its subtle cobalt-blue shell hue and firm, sweet meat.",
+        sourced: "Sustainably harvested from low-density, clean coastal aquaculture farms in Southern Taiwan and pristine Pacific waters.",
+        howToCook: [
+          "Thaw gently in cold salted water for 10–12 minutes; pat completely dry before cooking.",
+          "High-Heat Sear: Sauté in olive oil, crushed garlic, and sea salt for 1.5–2 minutes per side until opaque pink.",
+          "Steaming: Steam over ginger and scallions for 3 minutes to preserve its naturally sweet, delicate ocean flavor."
+        ],
+        palette: ["var(--brand-dark)", "var(--brand-teal)", "var(--brand-teal)"]
+      },
+      {
+        id: "rock-shrimp",
+        name: "Rock Shrimp",
+        scientificName: "Sicyonia brevirostris",
+        type: "Shrimp",
+        price: 271,
+        priceLabel: "271 NT$/kg",
+        imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkgb_JQlzGKVdP-Zn05gQPLWkPZzf-tZd-xAHeFJfjr0ypvojtRWrLYRg&s=10",
+        shortFlavor: "Baby lobster-like richness with a firm, bouncy crunch and sweet-savory depth.",
+        flavorProfile: "Named for its rigid, crab-like outer shell that protects dense, succulent meat inside. Often compared to baby lobster, it has a firm, bouncy crunch and a rich, sweet-savory flavor.",
+        frozenTime: "3 Months (Flash-Frozen at -35°C)",
+        origin: "Deep-water benthic crustacean famous for its rigid, protective outer shell and rich, sweet lobster-like texture.",
+        sourced: "Wild-caught from clean sandy ocean beds at depths of 40–100 meters using eco-certified trawl nets.",
+        howToCook: [
+          "Split down the back with kitchen shears (butterfly cut) so the firm shell opens cleanly during cooking.",
+          "Broil or Grill: Brush with melted garlic herb butter and broil shell-side down for 3–4 minutes until lightly charred.",
+          "Avoid overcooking—its dense, lobster-like flesh cooks quickly and stays juicy when pulled just as it turns opaque."
+        ],
+        palette: ["var(--brand-dark)", "var(--accent-coral)", "var(--accent-coral)"]
+      },
+      {
+        id: "whiteleg-shrimp",
+        name: "Whiteleg Shrimp",
+        scientificName: "Litopenaeus vannamei",
+        type: "Shrimp",
+        price: 271,
+        priceLabel: "271 NT$/kg",
+        imageUrl: "https://www.skretting.com/siteassets/skretting-skt-05861_15283262.jpg?v=4a7b08&width=1050",
+        shortFlavor: "Crisp, snappy texture and balanced natural sweetness for stir-fries and hotpots.",
+        flavorProfile: "A classic kitchen staple known for its thin, easy-to-peel shell and plump body. It delivers a crisp, snappy texture and a balanced, naturally sweet taste suited for stir-fries, boiling, and hotpots.",
+        frozenTime: "3 Months (Flash-Frozen at -35°C)",
+        origin: "Renowned worldwide for its translucent shell, crisp bite, and clean, mildly sweet flavor profile.",
+        sourced: "Responsibly raised in aerated, recirculating seawater ponds in Yunlin and Pingtung, Taiwan, with zero antibiotics.",
+        howToCook: [
+          "Stir-Fry: Toss peeled or shell-on shrimp in a smoking-hot wok with garlic, chili, and Shaoxing wine for 2 minutes.",
+          "Blanching: Drop into boiling water with ginger slices for 90 seconds, then shock in ice water for cold prawn salads.",
+          "Tempura: Score the belly lightly to keep them straight, dust in icy batter, and fry at 180°C for 2 minutes."
+        ],
+        palette: ["var(--brand-dark)", "var(--text-body)", "var(--border-subtle)"]
+      },
+      {
+        id: "tiger-prawn",
+        name: "Tiger Prawn",
+        scientificName: "Penaeus monodon",
+        type: "Prawn",
+        price: 271,
+        priceLabel: "271 NT$/kg",
+        imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTibxVc22BiNCDrV8Hq81uSIgKM2yP4B2I7upLfrYB65A&s=10",
+        shortFlavor: "Hearty, firm bite with bold savory-sweet seafood character ideal for grilling.",
+        flavorProfile: "Recognizable by its bold dark stripes and generous, meaty size. Tiger prawns have a hearty, firm bite and a pronounced, savory-sweet seafood flavor that holds up beautifully on the grill.",
+        frozenTime: "3 Months (Flash-Frozen at -35°C)",
+        origin: "Iconic Indo-Pacific black tiger prawn featuring bold dark banding and a meaty, robust texture that holds up to bold marinades.",
+        sourced: "Harvested from low-salinity mangrove-integrated coastal ponds in Kaohsiung and Southeast Asia.",
+        howToCook: [
+          "Charcoal Grill: Skewer whole prawns, brush with soy, honey, and black pepper, and grill 2.5 minutes per side.",
+          "Salt-Baked: Roast on a bed of coarse sea salt and Sichuan peppercorns in a covered pan for 6 minutes.",
+          "Pan-Roast: Leave heads on to release rich umami prawn oil into garlic-butter pasta or risotto."
+        ],
+        palette: ["var(--brand-dark)", "var(--accent-coral)", "var(--accent-soft)"]
+      },
+      {
+        id: "giant-river-prawn",
+        name: "Giant River Prawn",
+        scientificName: "Macrobrachium rosenbergii",
+        type: "Prawn",
+        price: 271,
+        priceLabel: "271 NT$/kg",
+        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Macrobrachium_rosenbergii.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
+        shortFlavor: "Dense, springy tail meat and rich head roe with mellow, buttery umami.",
+        flavorProfile: "A large freshwater prawn famous for its prominent head roe and thick tail meat. Its flesh is dense and springy with a mellow, buttery sweetness and rich umami depth when salt-baked or grilled.",
+        frozenTime: "3 Months (Flash-Frozen at -35°C)",
+        origin: "Freshwater delicacy prized in Taiwanese cuisine for its oversized head rich in creamy golden roe and firm, springy tail meat.",
+        sourced: "Cultivated in clean, mineral-rich freshwater ponds in Pingtung, Taiwan, harvested at peak size.",
+        howToCook: [
+          "Taiwanese Pepper Shrimp (胡椒蝦): Cook whole in a heavy pot with white pepper, black pepper, rice wine, and garlic until dry and aromatic.",
+          "Salt-Grilled: Skewer lengthwise, coat lightly in coarse salt, and grill over medium coals for 4 minutes per side.",
+          "Garlic Steamed: Butterfly open, top with minced garlic and soy sauce, and steam for 5 minutes."
+        ],
+        palette: ["var(--brand-dark)", "var(--brand-teal)", "var(--bg-tint)"]
+      },
+      {
+        id: "banana-prawn",
+        name: "Banana Prawn",
+        scientificName: "Fenneropenaeus merguiensis",
+        type: "Prawn",
+        price: 271,
+        priceLabel: "271 NT$/kg",
+        imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnyhCVehLEs9OgPY329u6zLKJSGVidJRlYnnBkGn0o1w&s=10",
+        shortFlavor: "Tender, velvety texture with a gentle, refined sweetness for curries & sautés.",
+        flavorProfile: "A smooth-shelled prawn with a pale, creamy hue. It offers a tender, velvety texture and a gentle, refined sweetness that absorbs marinades, curries, and light pan sauces effortlessly.",
+        frozenTime: "3 Months (Flash-Frozen at -35°C)",
+        origin: "Named for its smooth, creamy-yellow shell; celebrated for its ultra-tender texture and delicate, sweet flavor.",
+        sourced: "Sustainably wild-caught in tropical shallow coastal waters and estuaries of the Indo-West Pacific.",
+        howToCook: [
+          "Quick Poach: Simmer gently in coconut milk, lemongrass, and lime leaf for 3 minutes for an aromatic curry.",
+          "Butter Garlic Pan-Fry: Sear quickly in foaming unsalted butter and lemon zest for 90 seconds per side.",
+          "Spring Rolls: Poach briefly, slice lengthwise, and wrap with fresh herbs and rice noodles."
+        ],
+        palette: ["var(--brand-dark)", "var(--accent-coral)", "var(--accent-soft)"]
+      }
+    ];
+
+    /**
+     * Generates a clean studio fallback image on a <canvas> if an external URL is blocked.
+     */
+    function generateFallbackDataUrl(product) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 800;
+      canvas.height = 600;
+      const ctx = canvas.getContext("2d");
+
+      const resolveTokenColor = (token) => getComputedStyle(document.documentElement).getPropertyValue(token.slice(4, -1)).trim();
+      const grad = ctx.createRadialGradient(400, 260, 40, 400, 300, 520);
+      grad.addColorStop(0, resolveTokenColor(product.palette[1]));
+      grad.addColorStop(0.6, resolveTokenColor(product.palette[0]));
+      grad.addColorStop(1, resolveTokenColor("var(--brand-dark)"));
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 800, 600);
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 5; i++) {
+        ctx.beginPath();
+        ctx.arc(400, 300, 95 + i * 55, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+      ctx.font = "700 34px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(product.name, 400, 290);
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+      ctx.font = "italic 18px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+      ctx.fillText(product.scientificName, 400, 325);
+
+      return canvas.toDataURL("image/jpeg", 0.9);
+    }
+
+    // Application State
+    let activeCategory = "All";
+    let searchQuery = "";
+    const cardQuantities = {};
+    products.forEach((p) => { cardQuantities[p.id] = 1; });
+
+    // Cart State: array of { productId, qty }
+    let cart = [];
+    const FREE_SHIPPING_THRESHOLD = 3000;
+
+    // DOM References
+    const catalogGrid = document.getElementById("catalog-grid");
+    const searchInput = document.getElementById("search-input");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const filterPills = document.querySelectorAll(".filter-pill");
+    const noResults = document.getElementById("no-results");
+    const resetFiltersBtn = document.getElementById("reset-filters-btn");
+
+    // Modal DOM
+    const productModal = document.getElementById("product-modal");
+    const modalBody = document.getElementById("modal-body");
+    const closeModalBtn = document.getElementById("close-modal-btn");
+
+    // Cart Drawer DOM
+    const openCartBtn = document.getElementById("open-cart-btn");
+    const closeCartBtn = document.getElementById("close-cart-btn");
+    const cartDrawer = document.getElementById("cart-drawer");
+    const cartBackdrop = document.getElementById("cart-backdrop");
+    const cartItemsContainer = document.getElementById("cart-items-container");
+    const headerCartBadge = document.getElementById("header-cart-badge");
+    const headerCartTotal = document.getElementById("header-cart-total");
+    const cartTotalWeight = document.getElementById("cart-total-weight");
+    const cartSubtotal = document.getElementById("cart-subtotal");
+    const clearCartBtn = document.getElementById("clear-cart-btn");
+    const checkoutBtn = document.getElementById("checkout-btn");
+    const checkoutConfirmation = document.getElementById("checkout-confirmation");
+    const checkoutSummaryText = document.getElementById("checkout-summary-text");
+    const finishOrderBtn = document.getElementById("finish-order-btn");
+    const shippingStatusText = document.getElementById("shipping-status-text");
+    const shippingPercentText = document.getElementById("shipping-percent-text");
+    const shippingProgressBar = document.getElementById("shipping-progress-bar");
+
+    // Toast DOM
+    const toastEl = document.getElementById("toast-notification");
+    const toastMessage = document.getElementById("toast-message");
+    let toastTimeout = null;
+
+    function showToast(message) {
+      toastMessage.textContent = message;
+      toastEl.classList.remove("opacity-0", "translate-y-3");
+      toastEl.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.remove("opacity-100", "translate-y-0");
+        toastEl.classList.add("opacity-0", "translate-y-3");
+      }, 2200);
+    }
+
+    /**
+     * Filters and renders the 3-column product catalog grid.
+     */
+    function renderCatalog() {
+      const q = searchQuery.toLowerCase().trim();
+      const filtered = products.filter((p) => {
+        const matchesCat = activeCategory === "All" || p.type === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+
+        const searchableText = [
+          p.name,
+          p.scientificName,
+          p.type,
+          p.shortFlavor,
+          p.flavorProfile,
+          p.origin,
+          p.sourced,
+          p.howToCook.join(" ")
+        ].join(" ").toLowerCase();
+
+        return searchableText.includes(q);
+      });
+
+      catalogGrid.innerHTML = "";
+      noResults.classList.toggle("hidden", filtered.length > 0);
+
+      filtered.forEach((product) => {
+        const qty = cardQuantities[product.id] || 1;
+        const card = document.createElement("article");
+        card.className = "product-card bg-[var(--bg-surface)] rounded-2xl border border-[var(--border-subtle)] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden";
+
+        card.innerHTML = `
+          <!-- 1. Product Image Box (Clickable to open full details) -->
+          <div
+            data-action="open-detail"
+            data-id="${product.id}"
+            role="button"
+            tabindex="0"
+            aria-label="View details for ${product.name}"
+            class="relative aspect-[4/3] bg-[var(--brand-dark)] overflow-hidden cursor-pointer group"
+          >
+            <img
+              src="${product.imageUrl}"
+              alt="${product.name}"
+              loading="lazy"
+              class="product-card-img w-full h-full object-cover"
+            />
+            <!-- Category Badge -->
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[var(--brand-dark)]/85 text-[var(--bg-surface)] backdrop-blur-xs border border-[var(--bg-surface)]/15">
+              ${product.type}
+            </span>
+            <!-- Quick Inspect Hint -->
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-medium bg-[var(--bg-surface)]/90 text-[var(--brand-dark)] opacity-0 group-hover:opacity-100 transition-opacity shadow-xs">
+              Specs &amp; Cooking
+            </span>
+            <!-- Bottom Title Gradient Overlay -->
+            <div class="absolute inset-x-0 bottom-0 pt-12 pb-3.5 px-4 bg-gradient-to-t from-[var(--brand-dark)]/95 via-[var(--brand-dark)]/55 to-transparent">
+              <h2 class="text-lg font-extrabold text-[var(--bg-surface)] tracking-tight leading-snug">
+                ${product.name}
+              </h2>
+              <p class="text-xs italic text-[var(--bg-tint)]/90">
+                ${product.scientificName}
+              </p>
+            </div>
+          </div>
+
+          <!-- 2. Card Content Body -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <!-- Price Bar -->
+              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[var(--bg-page)] border border-[var(--border-subtle)] border-l-4 border-l-[var(--accent-coral)]">
+                <span class="text-xs font-bold uppercase tracking-wider text-[var(--text-body)]">Unit Price</span>
+                <span class="text-base font-extrabold text-[var(--accent-coral)]">${product.priceLabel}</span>
+              </div>
+
+              <!-- Quick Flavor Summary -->
+              <p class="mt-3 text-sm text-[var(--text-body)] leading-relaxed">
+                ${product.shortFlavor}
+              </p>
+            </div>
+
+            <!-- 3. Quantity Selector + Add to Cart + Details Actions -->
+            <div class="space-y-2.5 pt-2 border-t border-[var(--border-subtle)]">
+              <div class="flex items-center gap-2">
+                <!-- Weight Stepper (- / + kg) -->
+                <div class="inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-1">
+                  <button
+                    type="button"
+                    data-action="dec-qty"
+                    data-id="${product.id}"
+                    aria-label="Decrease kilograms for ${product.name}"
+                    class="w-8 h-8 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-tint)] text-[var(--brand-dark)] font-bold text-base shadow-2xs flex items-center justify-center cursor-pointer transition-colors"
+                  >
+                    &minus;
+                  </button>
+                  <span
+                    id="qty-display-${product.id}"
+                    class="w-12 text-center text-sm font-bold text-[var(--brand-dark)] select-none"
+                  >
+                    ${qty} kg
+                  </span>
+                  <button
+                    type="button"
+                    data-action="inc-qty"
+                    data-id="${product.id}"
+                    aria-label="Increase kilograms for ${product.name}"
+                    class="w-8 h-8 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-tint)] text-[var(--brand-dark)] font-bold text-base shadow-2xs flex items-center justify-center cursor-pointer transition-colors"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <!-- Primary Add to Cart Button -->
+                <button
+                  type="button"
+                  data-action="add-to-cart"
+                  data-id="${product.id}"
+                  class="flex-1 h-10 px-3 rounded-xl bg-[var(--accent-coral)] hover:bg-[var(--accent-hover)] active:scale-[0.98] text-[var(--bg-surface)] font-bold text-sm shadow-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                >
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                  </svg>
+                  <span>Add to Cart</span>
+                </button>
+              </div>
+
+              <!-- Secondary View Full Details Button -->
+              <button
+                type="button"
+                data-action="open-detail"
+                data-id="${product.id}"
+                class="w-full py-2 px-3 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--bg-page)] text-[var(--brand-teal)] border border-[var(--brand-teal)]/30 hover:border-[var(--brand-teal)] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <span>View Full Details &amp; Cooking Guide</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+
+        // Attach resilient image fallback
+        const imgEl = card.querySelector("img");
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = generateFallbackDataUrl(product);
+        };
+
+        catalogGrid.appendChild(card);
+      });
+    }
+
+    /**
+     * Opens the detailed product modal combining catalog_1 & catalog_2 specs.
+     */
+    function openProductModal(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      let modalQty = cardQuantities[product.id] || 1;
+
+      const cookingStepsHtml = product.howToCook
+        .map(
+          (step) => `
+          <li class="flex items-start gap-2.5 text-sm text-[var(--text-body)] leading-relaxed">
+            <span class="mt-1.5 w-2 h-2 rounded-full bg-[var(--brand-teal)] shrink-0"></span>
+            <span>${step}</span>
+          </li>`
+        )
+        .join("");
+
+      modalBody.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left Image Column -->
+          <div class="lg:col-span-5 relative bg-[var(--brand-dark)] min-h-[240px] sm:min-h-[320px]">
+            <img
+              id="modal-hero-img"
+              src="${product.imageUrl}"
+              alt="${product.name}"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[var(--brand-dark)]/90 text-[var(--bg-surface)]">
+              ${product.type}
+            </span>
+          </div>
+
+          <!-- Right Specifications Column -->
+          <div class="lg:col-span-7 p-6 sm:p-8 space-y-5">
+            <!-- Header -->
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--border-subtle)] pr-8">
+              <div>
+                <h2 id="modal-product-title" class="text-2xl font-extrabold text-[var(--brand-dark)]">
+                  ${product.name}
+                </h2>
+                <p class="text-sm italic text-[var(--text-body)] mt-0.5">${product.scientificName}</p>
+              </div>
+              <div class="px-3.5 py-1.5 rounded-xl bg-[var(--bg-page)] border border-[var(--border-subtle)] border-l-4 border-l-[var(--accent-coral)]">
+                <span class="text-lg font-extrabold text-[var(--accent-coral)]">${product.priceLabel}</span>
+              </div>
+            </div>
+
+            <!-- About & Flavor Profile (catalog_1) -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--brand-teal)] mb-1">
+                About &amp; Flavor Profile
+              </h3>
+              <p class="text-sm text-[var(--text-body)] leading-relaxed">
+                ${product.flavorProfile}
+              </p>
+            </div>
+
+            <!-- Origin, Sourcing & Frozen Time Grid (catalog_2) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-[var(--bg-page)] border border-[var(--border-subtle)]">
+                <div class="text-xs font-bold uppercase tracking-wider text-[var(--brand-dark)] mb-1">Origin</div>
+                <p class="text-xs sm:text-sm text-[var(--text-body)] leading-relaxed">${product.origin}</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-[var(--bg-page)] border border-[var(--border-subtle)]">
+                <div class="text-xs font-bold uppercase tracking-wider text-[var(--brand-dark)] mb-1">Where They're Sourced</div>
+                <p class="text-xs sm:text-sm text-[var(--text-body)] leading-relaxed">${product.sourced}</p>
+              </div>
+            </div>
+
+            <div class="px-4 py-2.5 rounded-xl bg-[var(--bg-tint)] border border-[var(--border-subtle)] flex items-center justify-between text-xs sm:text-sm">
+              <span class="font-bold text-[var(--brand-dark)]">Preservation &amp; Frozen Time:</span>
+              <span class="font-semibold text-[var(--brand-teal)]">${product.frozenTime}</span>
+            </div>
+
+            <!-- How to Cook (catalog_2) -->
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[var(--brand-dark)] mb-2">
+                How to Cook
+              </h3>
+              <ul class="space-y-2">
+                ${cookingStepsHtml}
+              </ul>
+            </div>
+
+            <!-- Modal Add to Cart Bar -->
+            <div class="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-3">
+              <div class="inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-1">
+                <button
+                  type="button"
+                  id="modal-dec-qty"
+                  class="w-9 h-9 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-tint)] text-[var(--brand-dark)] font-bold text-lg shadow-2xs flex items-center justify-center cursor-pointer"
+                >
+                  &minus;
+                </button>
+                <span id="modal-qty-val" class="w-14 text-center text-sm font-extrabold text-[var(--brand-dark)]">
+                  ${modalQty} kg
+                </span>
+                <button
+                  type="button"
+                  id="modal-inc-qty"
+                  class="w-9 h-9 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-tint)] text-[var(--brand-dark)] font-bold text-lg shadow-2xs flex items-center justify-center cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+
+              <button
+                type="button"
+                id="modal-add-to-cart"
+                class="flex-1 min-w-[180px] h-11 px-5 rounded-xl bg-[var(--accent-coral)] hover:bg-[var(--accent-hover)] text-[var(--bg-surface)] font-bold text-sm shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                </svg>
+                <span>Add to Cart &bull; NT$${(modalQty * product.price).toLocaleString()}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Modal image fallback
+      const modalImg = document.getElementById("modal-hero-img");
+      modalImg.onerror = function () {
+        this.onerror = null;
+        this.src = generateFallbackDataUrl(product);
+      };
+
+      // Modal quantity & cart listeners
+      const modalQtyVal = document.getElementById("modal-qty-val");
+      const modalAddBtn = document.getElementById("modal-add-to-cart");
+
+      function updateModalQtyDisplay() {
+        modalQtyVal.textContent = `${modalQty} kg`;
+        modalAddBtn.querySelector("span").textContent = `Add to Cart • NT$${(modalQty * product.price).toLocaleString()}`;
+      }
+
+      document.getElementById("modal-dec-qty").addEventListener("click", () => {
+        if (modalQty > 1) {
+          modalQty--;
+          updateModalQtyDisplay();
+        }
+      });
+
+      document.getElementById("modal-inc-qty").addEventListener("click", () => {
+        modalQty++;
+        updateModalQtyDisplay();
+      });
+
+      modalAddBtn.addEventListener("click", () => {
+        addToCart(product.id, modalQty);
+        closeProductModal();
+      });
+
+      productModal.classList.remove("hidden");
+      productModal.classList.add("flex");
+    }
+
+    function closeProductModal() {
+      productModal.classList.add("hidden");
+      productModal.classList.remove("flex");
+    }
+
+    /**
+     * Cart Management Functions
+     */
+    function addToCart(productId, qtyToAdd) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.productId === productId);
+      if (existing) {
+        existing.qty += qtyToAdd;
+      } else {
+        cart.push({ productId, qty: qtyToAdd });
+      }
+
+      checkoutConfirmation.classList.add("hidden");
+      renderCart();
+      showToast(`Added ${qtyToAdd} kg of ${product.name} to cart`);
+    }
+
+    function updateCartItemQty(productId, delta) {
+      const idx = cart.findIndex((item) => item.productId === productId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      checkoutConfirmation.classList.add("hidden");
+      renderCart();
+    }
+
+    function removeCartItem(productId) {
+      cart = cart.filter((item) => item.productId !== productId);
+      checkoutConfirmation.classList.add("hidden");
+      renderCart();
+    }
+
+    function renderCart() {
+      let totalKg = 0;
+      let subtotal = 0;
+
+      cart.forEach((item) => {
+        const prod = products.find((p) => p.id === item.productId);
+        if (prod) {
+          totalKg += item.qty;
+          subtotal += item.qty * prod.price;
+        }
+      });
+
+      // Update Header Badge & Total
+      headerCartBadge.textContent = `${totalKg} kg`;
+      headerCartTotal.textContent = `NT$${subtotal.toLocaleString()}`;
+
+      // Update Footer Totals & Buttons
+      cartTotalWeight.textContent = `${totalKg} kg`;
+      cartSubtotal.textContent = `NT$${subtotal.toLocaleString()}`;
+      clearCartBtn.disabled = cart.length === 0;
+      checkoutBtn.disabled = cart.length === 0;
+
+      // Update Free Shipping Progress Bar
+      const progressPct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+      shippingProgressBar.style.width = `${progressPct}%`;
+      shippingPercentText.textContent = `${progressPct}%`;
+
+      if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+        shippingStatusText.textContent = "Unlocked! FREE Cold-Chain Delivery";
+        shippingStatusText.className = "text-[var(--brand-dark)] font-bold";
+        shippingProgressBar.classList.remove("bg-[var(--brand-teal)]");
+        shippingProgressBar.classList.add("bg-[var(--brand-teal)]");
+      } else {
+        const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+        shippingStatusText.textContent = `Add NT$${remaining.toLocaleString()} for FREE Cold-Chain Delivery`;
+        shippingStatusText.className = "text-[var(--brand-dark)]";
+        shippingProgressBar.classList.add("bg-[var(--brand-teal)]");
+        shippingProgressBar.classList.remove("bg-[var(--brand-teal)]");
+      }
+
+      // Render Cart Items
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-full bg-[var(--bg-page)] border border-[var(--border-subtle)] text-[var(--brand-teal)] flex items-center justify-center mb-3">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-[var(--brand-dark)]">Your cart is empty</h3>
+            <p class="text-xs text-[var(--text-body)] mt-1 max-w-xs">
+              Select your preferred shrimp or prawn varieties from the catalog to start your order.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = "";
+      cart.forEach((item) => {
+        const prod = products.find((p) => p.id === item.productId);
+        if (!prod) return;
+
+        const itemTotal = item.qty * prod.price;
+        const row = document.createElement("div");
+        row.className = "flex items-center gap-3.5 p-3 rounded-2xl bg-[var(--bg-page)] border border-[var(--border-subtle)]";
+
+        row.innerHTML = `
+          <img
+            src="${prod.imageUrl}"
+            alt="${prod.name}"
+            class="w-16 h-16 rounded-xl object-cover bg-[var(--brand-dark)] shrink-0 border border-[var(--border-subtle)]"
+          />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="text-sm font-bold text-[var(--brand-dark)] truncate">${prod.name}</h4>
+              <button
+                type="button"
+                data-cart-action="remove"
+                data-id="${prod.id}"
+                aria-label="Remove ${prod.name}"
+                class="text-[var(--text-body)] hover:text-[var(--accent-coral)] text-xs font-bold px-1 cursor-pointer"
+              >
+                &times;
+              </button>
+            </div>
+            <p class="text-xs text-[var(--text-body)]">${prod.priceLabel}</p>
+
+            <div class="mt-2 flex items-center justify-between">
+              <div class="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5">
+                <button
+                  type="button"
+                  data-cart-action="dec"
+                  data-id="${prod.id}"
+                  class="w-6 h-6 rounded-md hover:bg-[var(--bg-tint)] text-[var(--brand-dark)] font-bold text-xs flex items-center justify-center cursor-pointer"
+                >
+                  &minus;
+                </button>
+                <span class="px-2 text-xs font-bold text-[var(--brand-dark)]">${item.qty} kg</span>
+                <button
+                  type="button"
+                  data-cart-action="inc"
+                  data-id="${prod.id}"
+                  class="w-6 h-6 rounded-md hover:bg-[var(--bg-tint)] text-[var(--brand-dark)] font-bold text-xs flex items-center justify-center cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+              <span class="text-sm font-extrabold text-[var(--brand-dark)]">
+                NT$${itemTotal.toLocaleString()}
+              </span>
+            </div>
+          </div>
+        `;
+
+        const thumbImg = row.querySelector("img");
+        thumbImg.onerror = function () {
+          this.onerror = null;
+          this.src = generateFallbackDataUrl(prod);
+        };
+
+        cartItemsContainer.appendChild(row);
+      });
+    }
+
+    function openCartDrawer() {
+      cartBackdrop.classList.remove("hidden");
+      cartDrawer.classList.remove("translate-x-full");
+    }
+
+    function closeCartDrawer() {
+      cartBackdrop.classList.add("hidden");
+      cartDrawer.classList.add("translate-x-full");
+    }
+
+    // =========================================================
+    // EVENT DELEGATION & LISTENERS
+    // =========================================================
+
+    // Catalog Grid Interactions (Quantity Steppers, Add to Cart, View Details)
+    catalogGrid.addEventListener("click", (e) => {
+      const target = e.target.closest("[data-action]");
+      if (!target) return;
+
+      const action = target.getAttribute("data-action");
+      const id = target.getAttribute("data-id");
+
+      if (action === "inc-qty") {
+        cardQuantities[id] = (cardQuantities[id] || 1) + 1;
+        const display = document.getElementById(`qty-display-${id}`);
+        if (display) display.textContent = `${cardQuantities[id]} kg`;
+      } else if (action === "dec-qty") {
+        if ((cardQuantities[id] || 1) > 1) {
+          cardQuantities[id]--;
+          const display = document.getElementById(`qty-display-${id}`);
+          if (display) display.textContent = `${cardQuantities[id]} kg`;
+        }
+      } else if (action === "add-to-cart") {
+        const qty = cardQuantities[id] || 1;
+        addToCart(id, qty);
+
+        // Brief visual confirmation on button
+        const originalHtml = target.innerHTML;
+        target.classList.remove("bg-[var(--accent-coral)]", "hover:bg-[var(--accent-hover)]");
+        target.classList.add("bg-[var(--brand-teal)]");
+        target.innerHTML = `<span>✓ Added!</span>`;
+        setTimeout(() => {
+          target.classList.remove("bg-[var(--brand-teal)]");
+          target.classList.add("bg-[var(--accent-coral)]", "hover:bg-[var(--accent-hover)]");
+          target.innerHTML = originalHtml;
+        }, 900);
+      } else if (action === "open-detail") {
+        openProductModal(id);
+      }
+    });
+
+    // Keyboard accessibility for opening product detail card image
+    catalogGrid.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const target = e.target.closest('[data-action="open-detail"]');
+        if (target) {
+          e.preventDefault();
+          openProductModal(target.getAttribute("data-id"));
+        }
+      }
+    });
+
+    // Live Search Input
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
+      clearSearchBtn.classList.toggle("flex", searchQuery.length > 0);
+      renderCatalog();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      clearSearchBtn.classList.add("hidden");
+      clearSearchBtn.classList.remove("flex");
+      renderCatalog();
+      searchInput.focus();
+    });
+
+    // Category Filter Pills
+    filterPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        activeCategory = pill.getAttribute("data-category");
+        filterPills.forEach((btn) => {
+          const isSelected = btn === pill;
+          btn.className = isSelected
+            ? "filter-pill px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-[var(--brand-dark)] text-[var(--bg-surface)] shadow-sm"
+            : "filter-pill px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-[var(--bg-page)] text-[var(--text-body)] hover:bg-[var(--bg-tint)] border border-[var(--border-subtle)]";
+        });
+        renderCatalog();
+      });
+    });
+
+    resetFiltersBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      clearSearchBtn.classList.add("hidden");
+      activeCategory = "All";
+      filterPills.forEach((btn, idx) => {
+        btn.className = idx === 0
+          ? "filter-pill px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-[var(--brand-dark)] text-[var(--bg-surface)] shadow-sm"
+          : "filter-pill px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-[var(--bg-page)] text-[var(--text-body)] hover:bg-[var(--bg-tint)] border border-[var(--border-subtle)]";
+      });
+      renderCatalog();
+    });
+
+    // Modal Close Events
+    closeModalBtn.addEventListener("click", closeProductModal);
+    productModal.addEventListener("click", (e) => {
+      if (e.target === productModal) closeProductModal();
+    });
+
+    // Cart Drawer Events
+    openCartBtn.addEventListener("click", openCartDrawer);
+    closeCartBtn.addEventListener("click", closeCartDrawer);
+    cartBackdrop.addEventListener("click", closeCartDrawer);
+
+    cartItemsContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cart-action]");
+      if (!btn) return;
+      const action = btn.getAttribute("data-cart-action");
+      const id = btn.getAttribute("data-id");
+
+      if (action === "inc") updateCartItemQty(id, 1);
+      else if (action === "dec") updateCartItemQty(id, -1);
+      else if (action === "remove") removeCartItem(id);
+    });
+
+    clearCartBtn.addEventListener("click", () => {
+      cart = [];
+      checkoutConfirmation.classList.add("hidden");
+      renderCart();
+      showToast("Cart cleared");
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      if (cart.length === 0) return;
+      const totalKg = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => {
+        const p = products.find((prod) => prod.id === i.productId);
+        return sum + (p ? p.price * i.qty : 0);
+      }, 0);
+      const shippingNote = subtotal >= FREE_SHIPPING_THRESHOLD
+        ? "FREE Cold-Chain Delivery included."
+        : "Standard Cold-Chain Delivery applies.";
+
+      checkoutSummaryText.textContent = `${cart.length} variety(s) • ${totalKg} kg total • Subtotal: NT$${subtotal.toLocaleString()}. ${shippingNote}`;
+      checkoutConfirmation.classList.remove("hidden");
+    });
+
+    finishOrderBtn.addEventListener("click", () => {
+      cart = [];
+      checkoutConfirmation.classList.add("hidden");
+      renderCart();
+      closeCartDrawer();
+      showToast("Thank you! Your order has been recorded.");
+    });
+
+    // Escape key closes modal or cart drawer
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeProductModal();
+        closeCartDrawer();
+      }
+    });
+
+    // Initial Render
+    window.addEventListener("DOMContentLoaded", () => {
+      renderCatalog();
+      renderCart();
+    });
+  </script>
+</body>
+</html>
